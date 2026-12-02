@@ -472,9 +472,58 @@ if(k==0)return chapters();if(k==1)return quiz(shuf(ids()).slice(0,10),"Latihan C
 if(m[k].startsWith("Retake"))return quiz(shuf(w),"Ulangi soal salah");panel("sheet");return menu()}
 async function chapters(){setBg(-1);setCt("Pilih klip");await say("Pilih klip mana yang mau kita garap duluan?",{wait:false});
 const l=T.map((t,i)=>{const q=ids(i);return`<b>Klip ${i+1}</b> · ${t.n}<small>${ok(q)}/${q.length}</small>`});l.push("Kembali");const k=await choose(l);return k<T.length?chapter(k):menu()}
+const X=[
+["Kenapa ada pangkat? Karena menulis <b>2×2×2×2×2</b> itu panjang. Kita singkat jadi <b>2⁵</b>: angka 2 (basis) dikalikan sebanyak 5 kali (pangkat).",
+"Kenapa pangkat <b>dijumlah</b> saat dikali? Lihat: 2³ × 2² = (2×2×2) × (2×2) = 2×2×2×2×2 = 2⁵. Tinggal hitung ada berapa angka 2 yang dikalikan: 3 + 2 = 5.",
+"Saat <b>dibagi</b>, pangkat dikurangi: 2⁵ ÷ 2² = (2×2×2×2×2)/(2×2). Dua angka 2 di atas dan bawah saling habis, sisa tiga, jadi 2³.",
+"Kenapa a⁰ = 1? Karena 2³ ÷ 2³ = 8 ÷ 8 = 1, dan dengan aturan bagi hasilnya 2³⁻³ = 2⁰. Pangkat negatif artinya dibalik: 2⁻² = 1/2² = 1/4.",
+"Akar adalah kebalikan pangkat: √49 = 7 karena 7² = 49. Untuk menyederhanakan, cari faktor yang <b>kuadrat sempurna</b> (4, 9, 16, 25, 36, 49). Contoh √72 = √(36×2) = 6√2.",
+"Akar bisa dijumlah seperti benda sejenis: 3√2 + 5√2 = 8√2 (3 apel + 5 apel). Tapi 3√2 + 5√3 tidak bisa digabung, seperti apel dan jeruk."],
+["Logaritma adalah pertanyaan kebalikan dari pangkat. Pangkat bertanya 2³ = ? (jawab 8). Logaritma bertanya: 2 dipangkatkan berapa supaya jadi 8? Jawabannya 3, ditulis ²log 8 = 3.",
+"Cara membaca ᵃlog b: <b>a pangkat berapa hasilnya b?</b> Angka kecil di kiri atas adalah basis. Contoh ³log 81 = 4, karena 3⁴ = 81.",
+"Kenapa log dikali jadi <b>dijumlah</b>? Karena pangkat dijumlah saat dikali. ²log (4×8): 4 = 2² dan 8 = 2³, maka 4×8 = 2⁵, hasilnya 5 = 2 + 3 = ²log 4 + ²log 8.",
+"Kenapa pangkat di dalam log <b>turun ke depan</b>? ²log 8² = ²log 64 = 6, dan 2 × ²log 8 = 2 × 3 = 6. Sama, kan? Pangkat jadi pengali.",
+"Kebiasaan terbaik: ubah dulu tiap angka jadi pangkat. Hafalkan 2, 4, 8, 16, 32, 64; lalu 3, 9, 27, 81; lalu 5, 25, 125. Setelah itu hampir semua soal tinggal dihitung."],
+["Barisan adalah deretan angka yang punya pola. Tugasmu: temukan polanya, lalu pakai pola itu untuk melompat ke suku yang jauh tanpa menulis semuanya.",
+"Pola pertama, <b>ditambah tetap</b> (aritmatika): 4, 9, 14, 19, … Selisihnya selalu 5. Selisih itu disebut beda (b), dan suku pertama 4 disebut a.",
+"Kenapa Uₙ = a + (n−1)b? Suku ke-4 adalah a ditambah 3 kali beda: 4 + 3×5 = 19. Untuk suku ke-n, beda ditambahkan (n−1) kali karena suku pertama belum ditambah apa pun. Itu sebabnya (n−1), bukan n.",
+"Pola kedua, <b>dikali tetap</b> (geometri): 3, 6, 12, 24, … Tiap suku dikali 2. Pengali itu disebut rasio (r). Alasannya sama: Uₙ = a × rⁿ⁻¹, rasio dikali (n−1) kali.",
+"Deret adalah jumlah suku-sukunya. Trik Gauss: 1+2+…+10 = (1+10) + (2+9) + … = 5 pasang × 11 = 55. Rumus Sₙ = n/2 × (a + Uₙ) lahir dari ide pasangan ini.",
+"Deret geometri tak hingga bisa punya jumlah tertentu kalau r antara −1 dan 1, karena sukunya makin kecil. 8 + 4 + 2 + 1 + … mendekati 16. Rumusnya S∞ = a/(1−r) = 8/(1−½) = 16."],
+["Trigonometri adalah perbandingan sisi-sisi segitiga siku-siku. Kalau sudutnya sama, perbandingan sisinya selalu sama, mau segitiganya besar atau kecil.",
+"Berdirilah di sudut θ. Sisi <b>depan</b> ada di seberang sudut itu. Sisi <b>samping</b> menempel di sudut. Sisi <b>miring</b> selalu yang terpanjang, di seberang sudut siku-siku.",
+"Hafalkan <b>SinDeMi</b>: Sin = Depan/Miring. <b>CosSaMi</b>: Cos = Samping/Miring. <b>TanDeSa</b>: Tan = Depan/Samping. Tiga kata ini adalah inti seluruh bab.",
+"Kenapa sin 30° = ½? Segitiga siku-siku bersudut 30° selalu punya sisi depan setengah dari sisi miring. Jadi tangga 10 m bersudut 30° dengan tanah mencapai tinggi 5 m.",
+"Kalau hanya diberi satu perbandingan, gambar segitiganya. Contoh sin θ = 3/5: depan 3, miring 5. Samping dicari dengan Pythagoras: √(25−9) = 4. Maka cos θ = 4/5 dan tan θ = 3/4.",
+"Soal cerita (tiang, tangga, kabel) selalu segitiga siku-siku. Tanyakan: sisi apa yang diketahui, sisi apa yang dicari? Pilih sin, cos, atau tan yang memuat keduanya."],
+["Matriks adalah tabel angka dalam tanda kurung. Gunanya mengatur banyak angka sekaligus, misalnya stok barang di beberapa toko.",
+"<b>Jumlah dan kurang</b> hanya bisa kalau ukurannya sama, dan dikerjakan pada sel yang seletak. Wajar, kan? Stok toko A hanya ditambah dengan stok toko A.",
+"<b>Kali skalar</b>: satu angka mengalikan seluruh isi. 3 × matriks berarti setiap angka dilipat tiga, seperti memesan semua barang 3 kali lipat.",
+"<b>Perkalian matriks</b> beda: baris × kolom. Ambil satu baris dari matriks kiri dan satu kolom dari matriks kanan, kalikan pasangannya satu per satu, lalu jumlahkan. Hasilnya satu sel.",
+"Contoh: baris 2, 3 dikali kolom 4, 5 menjadi 2×4 + 3×5 = 8 + 15 = 23. Syarat: jumlah kolom matriks kiri harus sama dengan jumlah baris matriks kanan, kalau tidak pasangannya tidak lengkap.",
+"Determinan [a b ; c d] = ad − bc: kalikan diagonal utama (a dan d), lalu kurangi dengan perkalian diagonal lainnya (b dan c). Contoh [3 2 ; 1 4]: 3×4 − 2×1 = 10."],
+["Vektor adalah panah yang punya besar (panjang) dan arah. Perpindahan 3 langkah ke kanan dan 2 langkah ke atas ditulis (3 ; 2).",
+"Jumlah vektor itu seperti jalan yang disambung. Pertama (3 ; 2), lalu (1 ; 4). Ke kanan 3+1 = 4, ke atas 2+4 = 6, jadi totalnya (4 ; 6). Dikerjakan per komponen.",
+"Kali skalar mengubah panjang: 2 × (3 ; 2) = (6 ; 4), dua kali lebih panjang dengan arah yang sama. Kalau pengalinya negatif, arahnya berbalik.",
+"<b>Dot product</b> menghasilkan sebuah bilangan, bukan vektor: kalikan x dengan x, y dengan y, lalu jumlahkan. (2 ; 3) · (4 ; 1) = 2×4 + 3×1 = 11.",
+"Fakta penting: kalau dot product bernilai 0, kedua vektor <b>saling tegak lurus</b>. Contoh (2 ; 1) · (−1 ; 2) = −2 + 2 = 0.",
+"Panjang vektor: |a| = √(x²+y²), langsung dari Pythagoras. Untuk (3 ; 4), panjangnya √(9+16) = 5."],
+["Masalahnya: kita hafal sin 30°, sin 45°, sin 60°, tapi bagaimana sin 75°? Rumus jumlah sudut membantu karena 75° = 45° + 30°, dua sudut yang sudah kita hafal.",
+"Peringatan: sin(A+B) <b>tidak sama</b> dengan sinA + sinB. Coba A = B = 30°: sin 60° = ½√3 ≈ 0,87, sedangkan sin 30° + sin 30° = 1. Berbeda, jadi harus pakai rumus.",
+"Rumusnya sin(A+B) = sinA cosB + cosA sinB. Polanya <b>selang-seling</b> sin-cos lalu cos-sin, dan tanda tengah sama dengan tanda di dalam kurung.",
+"Untuk cos: cos(A+B) = cosA cosB − sinA sinB. Polanya cos-cos dan sin-sin, dan tanda tengah <b>berlawanan</b> dengan tanda di dalam kurung.",
+"Sudut ganda hanyalah kasus A = B: sin 2A = sin(A+A) = sinA cosA + cosA sinA = 2 sinA cosA. Jadi tidak perlu dihafal terpisah, bisa diturunkan sendiri.",
+"Contoh: sin α = 3/5 (α lancip), maka cos α = 4/5 dari segitiga 3-4-5. Jadi sin 2α = 2 × 3/5 × 4/5 = 24/25."],
+["Fungsi itu seperti mesin: x masuk, f(x) keluar. Contoh f(x) = 2x + 3: masukkan 5, keluar 2×5 + 3 = 13.",
+"Komposisi (f∘g)(x) = f(g(x)) berarti dua mesin disambung. x masuk ke g dulu, hasilnya langsung masuk ke f. Dibaca dari dalam ke luar: yang paling dekat dengan x dikerjakan lebih dulu.",
+"Caranya: ganti setiap x di fungsi luar dengan seluruh isi fungsi dalam. Jika f(x) = 2x+3 dan g(x) = x², maka f(g(x)) = 2(x²) + 3 = 2x² + 3. Tapi g(f(x)) = (2x+3)², hasilnya beda. Urutan penting!",
+"Invers adalah mesin yang membalik: kalau f mengubah 5 menjadi 13, maka f⁻¹ mengubah 13 kembali menjadi 5. Dengan kata lain f⁻¹(f(x)) = x.",
+"Mencari invers: (1) tulis y = f(x), (2) ubah jadi x = …, (3) ganti y dengan x. Contoh y = 2x + 3 → x = (y−3)/2 → f⁻¹(x) = (x−3)/2.",
+"Cek hasilmu dengan satu angka: f⁻¹(13) = (13−3)/2 = 5. Kembali ke 5, berarti benar. Kebiasaan ini menyelamatkan banyak nilai."]];
+X.forEach((a,i)=>{X[i]=a.map(x=>M(x))});
 async function chapter(i){const t=T[i];setBg(i);setCt(`Klip ${i+1} · ${t.n}`);setPg(0);react("think");
 await say(`Klip ${i+1}: <b>${t.n}</b>. Ufufu, tenang, kita mulai dari bagian yang paling gampang dulu~`);
-for(const p of P[i].split("<br><br>"))await say(p);
+for(const p of[...X[i],...P[i].split("<br><br>")])await say(p);
 if(i==3)await say(TRI);
 await say(`<b>Rumus kunci</b><div class="fx">${t.r}</div>`);await say(`<b>Trik dariku:</b> ${t.t}`);await say(`<b>Hati-hati, ada jebakan!</b> ${t.a}`);
 await say(`<b>Cek 1 menit:</b> ${t.k[0]}`,{wait:false});await choose(["Lihat jawaban"]);await say(`Jawabannya: <b>${t.k[1]}</b>`);
