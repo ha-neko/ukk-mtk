@@ -289,6 +289,10 @@ html,body{overscroll-behavior:none;-webkit-text-size-adjust:100%}
 #hud{padding-bottom:12px}#pg{top:calc(env(safe-area-inset-top,0px) + 50px)}
 .lg2{display:none}#tt i{font-size:20px}#title{padding-top:calc(env(safe-area-inset-top,0px) + 8px)}
 }
+</style><style>
+.tp{z-index:1;pointer-events:none}#nm{z-index:3}
+.t1{left:auto;right:-12px;top:-9px;width:62px;height:20px;transform:rotate(32deg)}
+@media(max-width:700px){.t1{left:auto;right:-8px}#l2d{height:78vh;height:78dvh}}
 </style></head><body><header class="nav" id="nav"></header><main id="app"></main><footer>SMK Cipta Skill · Persiapan Pra-US 1 · Tahun Ajaran 2026/2027</footer><div id="vn"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough" x="-5%" y="-8%" width="110%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5"/></filter></svg><div id="bg"></div><div id="deco"></div><div id="l2d"><canvas id="l2c"></canvas></div><div id="spr"></div><div id="pg"><i></i></div><div id="hud"><button class="hb" onclick="go(menu)">Studio</button><span id="tc"><i></i><b>25:00:00</b></span><span id="ct"></span><span class="sp"></span><button class="hb" onclick="panel('log')">Log</button><button class="hb" onclick="panel('sheet')">Rumus</button><button class="hb" onclick="toggleL2D()">Karakter</button></div><div id="title"><div id="tlogo"></div><h1 id="tt" aria-label="Studio Matematika XII"></h1><p>Persiapan Pra-US 1 · Teknik</p><button class="btn2" id="go2" disabled>Memuat karakter…</button><small>Klik atau Spasi untuk lanjut dialog · angka 1–5 untuk memilih jawaban</small></div><div id="dock"><div id="ch"></div><div id="tb"><div id="nm"></div><i class="tp t1"></i><i class="tp t2"></i><div id="tx" aria-live="polite"></div><i id="nx"></i></div></div><div id="ov" hidden><div class="pn"><div class="ph"><b id="ot"></b><button class="hb" onclick="$('ov').hidden=true">Tutup</button></div><div id="oc"></div></div></div></div>
 <script>
 const T=[
@@ -424,7 +428,7 @@ const ids=t=>Q.map((q,i)=>i).filter(i=>t==null||Q[i][0]==t);
 const ok=l=>l.filter(i=>S.d[i]===1).length;
 
 /* ===== VISUAL NOVEL ENGINE ===== */
-const CFG={name:"Mizuki",model:"model/20mizuki_cloth001_3.0_f_t03.model3.json",zoom:1.1,x:0,y:0};/* name: nama di kotak dialog | zoom,x,y: atur posisi karakter */
+const CFG={name:"Mizuki",model:"model/20mizuki_cloth001_3.0_f_t03.model3.json",zoom:1.1,x:0,y:0,zoomM:1,sinkM:.22};/* name: nama di kotak dialog | zoom,x,y: atur posisi karakter */
 const REACT={hello:["w-normal-greeting01"],good:["w-adult-glad01","w-adult-glad02","w-adult-glad03","w-adult-nod01","w-adult-delicious01"],bad:["w-adult-trouble01","w-adult-trouble02","w-adult-posetrouble02","w-adult-shakehead01"],think:["w-adult-think01","w-adult-think02","w-adult-tilthead01"],relief:["w-adult-relief01"]};
 /* ===== EKSPRESI WAJAH + LIP SYNC =====
    body motion (w-*) tidak punya kurva mulut/alis → wajah dibaca dari motion face_*,
@@ -496,7 +500,7 @@ try{PIXI.live2d.Live2DModel.registerTicker(PIXI.Ticker);
 const app=new PIXI.Application({view:$("l2c"),autoStart:true,backgroundAlpha:0,resizeTo:box,antialias:true});
 const m=await PIXI.live2d.Live2DModel.from(CFG.model);app.stage.addChild(m);L2D=m;L2OK=true;
 m.internalModel.on("beforeModelUpdate",faceTick);preloadFaces().catch(()=>{});
-const ow=m.width,oh=m.height,fit=()=>{const w=box.clientWidth,h=box.clientHeight,s=Math.min(w/ow,h/oh)*CFG.zoom;m.scale.set(s);m.x=(w-ow*s)/2+CFG.x;m.y=h-oh*s+CFG.y};
+const ow=m.width,oh=m.height,fit=()=>{const w=box.clientWidth,h=box.clientHeight,mob=matchMedia("(max-width:700px)").matches;if(mob){const sk=CFG.sinkM,s=h/(oh*(1-sk))*CFG.zoomM;m.scale.set(s);m.x=(w-ow*s)/2+CFG.x;m.y=h-oh*s+sk*oh*s+CFG.y;return}const s=Math.min(w/ow,h/oh)*CFG.zoom;m.scale.set(s);m.x=(w-ow*s)/2+CFG.x;m.y=h-oh*s+CFG.y};
 fit();addEventListener("resize",()=>setTimeout(fit,50));sync()}
 catch(e){l2dFail(e)}}
 $("spr").innerHTML='<span class="ms pi">sentiment_very_satisfied</span>';
