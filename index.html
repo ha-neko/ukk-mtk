@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8"><title>Belajar Matematika XII Teknik – Pra-US 1 (Live2D)</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#f3e8d9"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f6f7fb;--card:#fff;--tx:#1d2233;--mu:#69708a;--ln:#e3e6f0;--ok:#16a34a;--okb:#dcfce7;--no:#dc2626;--nob:#fee2e2;--pr:#4f46e5}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#12141d;--card:#1c1f2d;--tx:#eceefa;--mu:#9aa1bd;--ln:#2e3248;--ok:#4ade80;--okb:#12341f;--no:#f87171;--nob:#3b1818;--pr:#818cf8}}
@@ -257,6 +257,38 @@ header.nav,body>main,body>footer{display:none}
 .ms{font-family:"Material Symbols Rounded";font-weight:normal;font-style:normal;font-variation-settings:"FILL" 1,"wght" 500;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;direction:ltr;font-feature-settings:"liga";-webkit-font-feature-settings:"liga";visibility:hidden;width:1em;overflow:hidden;display:inline-block}
 .msok .ms{visibility:visible}.ms.lg2{display:block;margin:0 auto}
 #hud::before{background:#f7cde0}.wt.bl,#tb::after,.t2{display:none}
+</style><style>
+html,body{overscroll-behavior:none;-webkit-text-size-adjust:100%}
+#vn{height:100vh;height:100dvh;bottom:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#vn button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#l2d,#dock{animation-fill-mode:backwards}
+#l2d{transition:transform .45s cubic-bezier(.2,.9,.3,1);transform-origin:50% 100%}
+#vn:not(.go) #dock,#vn:not(.go) #hud,#vn:not(.go) #pg{visibility:hidden}
+#title{padding-bottom:calc(22px + env(safe-area-inset-bottom,0px))}#title .btn2{margin-top:auto}#title small{margin-top:12px}
+@media(max-width:700px){
+#title{padding-top:calc(env(safe-area-inset-top,0px) + 18px);background:linear-gradient(180deg,rgba(246,238,227,.97) 0,rgba(246,238,227,.88) 30%,rgba(246,238,227,0) 46%,rgba(246,238,227,0) 72%,rgba(246,238,227,.9) 100%)}
+.lg2{font-size:52px}.has-logo #tlogo{width:64px;height:64px}
+#tt{margin:10px 0 6px;line-height:1.3}.wd{white-space:nowrap;margin:2px 5px}
+#tt i{font-size:clamp(15px,4.8vw,30px);padding:2px 4px;margin:1px}
+#title p{font-size:16px}
+.hb{min-height:38px;padding:6px 13px;font-size:13px;display:inline-flex;align-items:center}
+#l2d{height:68vh;height:68dvh}
+#vn.ch #l2d{transform:translateX(-50%) translateY(-12vh) scale(.74);transform:translateX(-50%) translateY(-12dvh) scale(.74)}
+#tb{padding:26px 18px 16px;min-height:104px;font-size:15px}#tx{max-height:26vh;max-height:26dvh}
+#dock{gap:12px;bottom:calc(8px + env(safe-area-inset-bottom,0px));width:calc(100% - 16px);max-height:calc(100% - 70px)}
+#ch{gap:8px;width:100%}
+.cb{min-height:44px;padding:11px 14px;font-size:14.5px}.cb:has(.lt){padding-left:52px}.cb .lt{width:27px;height:27px;font-size:15px;left:12px}
+#vn::after{display:none}
+#l2d canvas{filter:drop-shadow(0 0 2px #fff) drop-shadow(0 8px 8px rgba(80,40,60,.3))}
+.cb::after{filter:none}
+}
+@media(max-height:500px) and (orientation:landscape){
+#l2d{left:24%;height:100vh;height:100dvh}#vn.ch #l2d{transform:translateX(-50%)}
+#dock{left:auto;right:10px;transform:none;animation:none;width:min(58vw,540px);max-height:calc(100% - 56px)}
+#tb{min-height:84px;padding:22px 18px 12px}#tx{max-height:34vh;max-height:34dvh;font-size:14px}
+#hud{padding-bottom:12px}#pg{top:calc(env(safe-area-inset-top,0px) + 50px)}
+.lg2{display:none}#tt i{font-size:20px}#title{padding-top:calc(env(safe-area-inset-top,0px) + 8px)}
+}
 </style></head><body><header class="nav" id="nav"></header><main id="app"></main><footer>SMK Cipta Skill · Persiapan Pra-US 1 · Tahun Ajaran 2026/2027</footer><div id="vn"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough" x="-5%" y="-8%" width="110%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5"/></filter></svg><div id="bg"></div><div id="deco"></div><div id="l2d"><canvas id="l2c"></canvas></div><div id="spr"></div><div id="pg"><i></i></div><div id="hud"><button class="hb" onclick="go(menu)">Studio</button><span id="tc"><i></i><b>25:00:00</b></span><span id="ct"></span><span class="sp"></span><button class="hb" onclick="panel('log')">Log</button><button class="hb" onclick="panel('sheet')">Rumus</button><button class="hb" onclick="toggleL2D()">Karakter</button></div><div id="title"><div id="tlogo"></div><h1 id="tt" aria-label="Studio Matematika XII"></h1><p>Persiapan Pra-US 1 · Teknik</p><button class="btn2" id="go2" disabled>Memuat karakter…</button><small>Klik atau Spasi untuk lanjut dialog · angka 1–5 untuk memilih jawaban</small></div><div id="dock"><div id="ch"></div><div id="tb"><div id="nm"></div><i class="tp t1"></i><i class="tp t2"></i><div id="tx" aria-live="polite"></div><i id="nx"></i></div></div><div id="ov" hidden><div class="pn"><div class="ph"><b id="ot"></b><button class="hb" onclick="$('ov').hidden=true">Tutup</button></div><div id="oc"></div></div></div></div>
 <script>
 const T=[
@@ -417,9 +449,9 @@ const tot=ns.reduce((a,[,s])=>a+s.length,0);let k=0;const paint=()=>{let r=k;ns.
 const fin=()=>{FTALK=false;TY=null;done()};
 const ti=setInterval(()=>{k+=2;paint();el.scrollTop=el.scrollHeight;if(k>=tot){clearInterval(ti);fin()}},16);
 TY=()=>{clearInterval(ti);k=tot;paint();fin()}}
-function say(html,o={}){const who=o.who||CFG.name;LOG.push([who,html]);$("nm").textContent=who;$("ch").innerHTML="";$("nx").style.visibility="hidden";
+function say(html,o={}){const who=o.who||CFG.name;LOG.push([who,html]);$("nm").textContent=who;$("ch").innerHTML="";$("vn").classList.remove("ch");$("nx").style.visibility="hidden";
 return wait(res=>typeIn($("tx"),html,()=>{if(o.wait===false)return res();$("nx").style.visibility="visible";ADV=()=>{ADV=null;res()}}))}
-function choose(opts,ans){return wait(res=>{const c=$("ch");c.innerHTML=opts.map((o,k)=>`<button class="cb" data-k="${k}">${o}</button>`).join("");c.scrollTop=0;
+function choose(opts,ans){return wait(res=>{const c=$("ch");$("vn").classList.add("ch");c.innerHTML=opts.map((o,k)=>`<button class="cb" data-k="${k}">${o}</button>`).join("");c.scrollTop=0;
 c.querySelectorAll(".cb").forEach(b=>b.onclick=async()=>{const k=+b.dataset.k;c.querySelectorAll(".cb").forEach(x=>{x.disabled=true});
 if(ans!=null){c.children[ans].classList.add("ok");if(k!=ans)b.classList.add("no");await new Promise(r=>setTimeout(r,900))}res(k)})})}
 function go(f,...a){if(REJ)REJ("x");REJ=null;TY=null;ADV=null;$("ov").hidden=true;f(...a).catch(e=>{if(e!=="x")console.error(e)})}
@@ -447,7 +479,7 @@ const k=await choose(["Mulai take latihan","Putar ulang penjelasan","Kembali ke 
 async function quiz(list,title){let sc=0,st=0;setCt(title);
 for(let n=0;n<list.length;n++){const i=list[n],q=Q[i],o=q[2].split("|");setBg(q[0]);setPg(n/list.length*100);
 await say(`<small>${title} · take ${n+1}/${list.length}</small><br>${q[1]}`,{wait:false});
-const k=await choose(o.map((x,j)=>`<b class=lt>${L[j]}</b>${x}`),q[3]);const r=k==q[3];st=r?st+1:0;S.d[i]=r?1:0;save();if(r)sc++;react(r?"good":"bad");
+const k=await choose(o.map((x,j)=>`<b class=lt>${L[j]}</b>${x}`),q[3]);const r=k==q[3];st=r?st+1:0;S.d[i]=r?1:0;save();if(r)sc++;react(r?"good":"bad");try{navigator.vibrate&&navigator.vibrate(r?15:[30,40,30])}catch(e){}
 await say(r?`<b>${pick(OK)}</b><br>${q[4]}${st==3||st==5?`<br><small>${st} benar berturut-turut~ Ufufu, kamu lagi lancar!</small>`:""}`:`<b>${pick(NO)}</b><br>Jawaban yang benar: <b>${L[q[3]]}</b>.<br>${q[4]}`)}
 setPg(100);const p=Math.round(sc/list.length*100);react(p>=80?"good":p>=50?"relief":"bad");
 await say(`Render selesai! Kamu benar <b>${sc} dari ${list.length}</b> (${p}%). ${p>=80?"Ufufu, hasilnya rapi sekali. Topik ini sudah kuat!":p>=50?"Lumayan! Kita rapikan bagian yang salah lalu render lagi, ya.":"Nggak apa-apa, draf pertama memang berantakan. Baca ulang klipnya, lalu retake soal yang salah~"}`);
@@ -480,7 +512,8 @@ $("tt").innerHTML="STUDIO MATEMATIKA XII".split(" ").map(w=>`<span class=wd>${[.
 const T0=Date.now();setInterval(()=>{const x=Math.floor((Date.now()-T0)/1000),p=n=>String(n).padStart(2,"0");$("tc").querySelector("b").textContent=`25:${p(Math.floor(x/60)%60)}:${p(x%60)}`},1000);
 $("tlogo").innerHTML='<span class="ms pi lg2">local_florist</span>';
 function ready(){const b=$("go2");if(!b.disabled)return;b.disabled=false;b.textContent="Mulai belajar";b.focus()}
-$("go2").onclick=()=>{$("title").classList.add("hide");react("hello");go(menu)};
+try{if(matchMedia("(pointer:coarse)").matches)$("title").querySelector("small").textContent="Ketuk layar untuk lanjut dialog"}catch(e){}
+$("go2").onclick=()=>{$("vn").classList.add("go");$("title").classList.add("hide");react("hello");go(menu)};
 const ASSET={paper:"assets/paper.jpg",tapePink:"assets/tape-pink.png",tapeBlue:"assets/tape-blue.png",ticket:"assets/ticket.png",mascot:"assets/mascot.png",logo:"assets/logo.png",stickers:["assets/sticker1.png","assets/sticker2.png","assets/sticker3.png","assets/sticker4.png"]};
 const probe=u=>new Promise(r=>{const i=new Image();i.onload=()=>r(u);i.onerror=()=>r(null);i.src=u});
 async function loadAssets(){const v=$("vn");for(const k of["paper","tapePink","tapeBlue","ticket","mascot","logo"]){const u=await probe(ASSET[k]);if(u){v.style.setProperty("--a-"+k,`url("${u}")`);v.classList.add("has-"+k)}}
