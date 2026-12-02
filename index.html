@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>Belajar Matematika XII Teknik – Pra-US 1 (Live2D)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f6f7fb;--card:#fff;--tx:#1d2233;--mu:#69708a;--ln:#e3e6f0;--ok:#16a34a;--okb:#dcfce7;--no:#dc2626;--nob:#fee2e2;--pr:#4f46e5}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#12141d;--card:#1c1f2d;--tx:#eceefa;--mu:#9aa1bd;--ln:#2e3248;--ok:#4ade80;--okb:#12341f;--no:#f87171;--nob:#3b1818;--pr:#818cf8}}
+:root[data-theme=dark]{--bg:#12141d;--card:#1c1f2d;--tx:#eceefa;--mu:#9aa1bd;--ln:#2e3248;--ok:#4ade80;--okb:#12341f;--no:#f87171;--nob:#3b1818;--pr:#818cf8}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:4px 0}h2{font-size:19px;margin:8px 0}p{margin:6px 0}
+.mu{color:var(--mu);font-size:14px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:14px;margin:10px 0}
+.bar{height:8px;background:var(--ln);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--pr);border-radius:9px;transition:width .3s}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{background:var(--pr);color:#fff;border:0;border-radius:12px;padding:12px 16px;font-weight:600;width:100%;margin:6px 0}
+.btn.s{background:var(--card);color:var(--tx);border:1px solid var(--ln)}
+.top{display:flex;align-items:center;gap:8px;margin-bottom:8px}.back{background:none;border:0;font-size:15px;color:var(--pr);padding:6px 0}
+.tp{display:flex;gap:12px;align-items:center;text-align:left;width:100%;background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:12px;margin:8px 0}
+.tp .e{font-size:28px}.tp div{flex:1}.tp b{display:block}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{display:block;width:100%;text-align:left;background:var(--card);border:2px solid var(--ln);border-radius:12px;padding:11px 12px;margin:8px 0}
+.opt.ok{border-color:var(--ok);background:var(--okb)}.opt.no{border-color:var(--no);background:var(--nob)}.opt:disabled{cursor:default;color:inherit}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:8px;padding:2px 8px;margin-bottom:6px}
+.t1{background:#e0e7ff;color:#3730a3}.t2{background:#fef3c7;color:#92400e}.t3{background:#fee2e2;color:#991b1b}.t4{background:#dcfce7;color:#166534}
+.fb{border-radius:12px;padding:10px 12px;margin:10px 0}.fb.ok{background:var(--okb)}.fb.no{background:var(--nob)}
+.big{font-size:56px;text-align:center}.c{text-align:center}
+.sw{overflow-x:auto}
+body{background:radial-gradient(900px 380px at 50% -120px,color-mix(in srgb,var(--pr) 16%,transparent),transparent),var(--bg);min-height:100vh}
+main{padding:16px 16px 48px;animation:up .35s ease both}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(135deg,#4f46e5,#7c3aed 60%,#db2777);color:#fff;border-radius:22px;padding:20px;margin:6px 0 12px;box-shadow:0 12px 30px -12px rgba(79,70,229,.7)}
+.hero h1{font-size:22px;margin:0;line-height:1.25}.hero p{margin:4px 0 0;opacity:.88;font-size:14px}
+.ring{--p:0;width:74px;height:74px;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(#fff calc(var(--p)*1%),rgba(255,255,255,.28) 0)}
+.ring span{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#5b4bd8;font-weight:700;font-size:15px}
+.st{display:flex;gap:8px;margin:12px 0 4px}.st span{flex:1;text-align:center;font-size:12px;color:var(--mu);background:var(--bg);border-radius:12px;padding:8px 4px}.st b{display:block;font-size:20px;color:var(--tx)}
+.card{border-radius:18px;box-shadow:0 1px 2px rgba(20,24,50,.05),0 10px 26px -14px rgba(20,24,50,.28);animation:up .3s ease both}
+.tp{--c:var(--pr);border-radius:18px;box-shadow:0 1px 2px rgba(20,24,50,.05),0 8px 20px -14px rgba(20,24,50,.3);transition:transform .15s,border-color .15s}
+.tp:hover{transform:translateY(-2px);border-color:var(--c)}.tp:active{transform:scale(.98)}
+.tp .e{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;font-size:25px;flex:none;background:color-mix(in srgb,var(--c) 16%,transparent)}
+.tp .bar i{background:var(--c)}.tp b{font-size:16px}
+.btn{background:linear-gradient(135deg,var(--pr),#7c3aed);box-shadow:0 8px 18px -8px rgba(79,70,229,.7);transition:transform .12s,filter .12s}.btn:hover{filter:brightness(1.08)}.btn:active{transform:scale(.98)}.btn.s{background:var(--card);box-shadow:none}
+button:focus-visible{outline:3px solid color-mix(in srgb,var(--pr) 55%,transparent);outline-offset:2px}
+.opt{display:flex;gap:10px;align-items:flex-start;transition:border-color .15s,transform .1s}.opt:not(:disabled):hover{border-color:var(--pr);transform:translateX(2px)}
+.opt b{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--bg);font-size:13px}
+.opt.ok b{background:var(--ok);color:#fff}.opt.no b{background:var(--no);color:#fff}.opt.no{animation:shk .3s}
+@keyframes shk{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.fb{border-left:4px solid;animation:up .25s ease both}.fb.ok{border-color:var(--ok)}.fb.no{border-color:var(--no)}
+.dots{display:flex;gap:6px;margin:8px 0 12px}.dots i{flex:1;height:6px;border-radius:9px;background:var(--ln);transition:background .2s}.dots i.on{background:var(--c,var(--pr))}
+.lesson{border-top:4px solid var(--c,var(--pr))}.lesson .bd{line-height:1.75;font-size:16.5px}
+.fx{background:var(--bg);border-radius:12px;padding:10px 12px;font-family:ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace;font-size:15px}
+.tri{width:100%;max-width:300px;display:block;margin:12px auto 4px;color:var(--tx)}.tri text{fill:currentColor;font:600 13px system-ui,sans-serif}
+.fm{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.fm span{background:var(--bg);border-radius:9px;padding:4px 9px;font-size:13px;font-weight:600}
+.cf{position:relative;height:0}.cf s{position:absolute;top:-8px;font-size:22px;text-decoration:none;animation:fall 1.8s ease-in both}
+@keyframes fall{from{transform:translateY(-10px);opacity:1}to{transform:translateY(230px) rotate(40deg);opacity:0}}
+.big{animation:pop .5s cubic-bezier(.3,1.6,.5,1) both}@keyframes pop{from{transform:scale(.3)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.ic{vertical-align:-4px;flex:none}.card>b,.fb b{display:flex;align-items:center;gap:8px}.fb.ok b{color:var(--ok)}.fb.no b{color:var(--no)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px}.tag{display:inline-flex;align-items:center;gap:6px}
+.tp .e{color:var(--c)}.big{display:flex;justify-content:center;color:var(--pr);font-size:0}
+.bn{display:flex;gap:12px;align-items:center}.logo{width:44px;height:44px;flex:none}.hero .logo{filter:drop-shadow(0 3px 8px rgba(0,0,0,.3))}
+.cf s{width:8px;height:14px;border-radius:2px;font-size:0}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;background:color-mix(in srgb,var(--card) 84%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--ln)}
+.nav .lg{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--tx);text-decoration:none}.nav .logo{width:30px;height:30px}
+.nv a{color:var(--mu);text-decoration:none;font-size:14px;font-weight:600;margin-left:14px}.nv a:hover{color:var(--pr)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--card)}
+footer{max-width:640px;margin:0 auto;padding:8px 16px 32px;text-align:center;color:var(--mu);font-size:13px}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;line-height:1.3}.fr>span{display:block;padding:0 4px}.fr>span:first-child{border-bottom:1.5px solid currentColor}
+.mx{display:inline-table;vertical-align:middle;margin:0 4px;border-left:2px solid currentColor;border-right:2px solid currentColor;border-radius:12px;border-collapse:separate;border-spacing:6px 1px;padding:2px}.mx td{text-align:center;padding:0 3px}
+.ov{border-top:1.5px solid currentColor;padding:0 1px;margin-left:1px}sup,sub{font-size:.72em;line-height:0}
+.uv{position:relative;font-style:italic}.uv::after{content:"^";position:absolute;left:50%;top:-.5em;transform:translateX(-50%);font-size:.75em}
+body{font-family:Nunito,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:600;background:radial-gradient(900px 380px at 50% -120px,color-mix(in srgb,var(--pr) 18%,transparent),transparent),radial-gradient(color-mix(in srgb,var(--tx) 8%,transparent) 1.2px,transparent 1.4px) 0 0/22px 22px,var(--bg)}
+h1,h2,b,.btn,.tag{font-weight:800}h2.sec{font-size:18px;margin:20px 2px 4px}
+.nav{border-bottom:2px solid var(--ln)}
+.hero{position:relative;overflow:hidden;border-radius:26px;box-shadow:0 6px 0 #3b2fb5,0 18px 30px -14px rgba(79,70,229,.6)}.hero>*{position:relative;z-index:1}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.12)}.hero::before{width:170px;height:170px;right:-50px;top:-70px}.hero::after{width:90px;height:90px;left:34%;bottom:-55px}
+.card{border:2px solid var(--ln);border-radius:20px;box-shadow:0 4px 0 var(--ln)}
+.btn{border-radius:16px;padding:14px 16px;box-shadow:0 5px 0 #3b2fb5;letter-spacing:.2px}.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #3b2fb5}
+.btn.s{color:var(--pr);border:2px solid var(--ln);box-shadow:0 4px 0 var(--ln)}.btn.s:active{box-shadow:0 1px 0 var(--ln)}
+.tp{position:relative;border:2px solid var(--ln);border-bottom:5px solid color-mix(in srgb,var(--c) 55%,var(--ln));border-radius:20px;box-shadow:none;padding:12px 14px;gap:14px}
+.tp:nth-of-type(even){margin-left:22px}.tp:nth-of-type(odd){margin-right:22px}.tp:hover{transform:translateY(-2px)}.tp:active{transform:translateY(2px);border-bottom-width:3px}
+.tp .e{width:58px;height:58px;border-radius:50%;background:var(--c);color:#fff;box-shadow:0 4px 0 color-mix(in srgb,var(--c) 65%,#000)}.tp .e .ic{width:28px;height:28px}
+.tp.done::after{content:"";position:absolute;right:14px;top:12px;width:24px;height:24px;border-radius:50%;background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/14px no-repeat}
+.bar{height:12px;border-radius:12px}.bar i{background:linear-gradient(90deg,var(--pr),#a78bfa);box-shadow:inset 0 3px 0 rgba(255,255,255,.3)}.tp .bar i{background:var(--c)}
+.opt{border-width:2px 2px 5px;border-radius:16px;padding:13px 14px;font-weight:700}.opt:not(:disabled):active{transform:translateY(2px);border-bottom-width:3px}
+.fb{border-radius:16px;font-weight:700}
+.say{display:flex;gap:14px;align-items:center;margin:14px 0 6px}.say .mas{width:68px;flex:none;animation:bob 3s ease-in-out infinite}
+.say p{margin:0;position:relative;background:var(--card);border:2px solid var(--ln);border-radius:16px;padding:10px 14px;font-weight:800;box-shadow:0 3px 0 var(--ln)}
+.say p::before{content:"";position:absolute;left:-8px;top:50%;width:12px;height:12px;background:var(--card);border-left:2px solid var(--ln);border-bottom:2px solid var(--ln);transform:translateY(-50%) rotate(45deg)}
+@keyframes bob{50%{transform:translateY(-5px)}}
+:root{--pr:#c2479b;--bg:#fbf3f8;--ln:#efd9e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--pr:#f08fc8;--bg:#170f24;--card:#221736;--ln:#3a2858;--mu:#b3a2cf}}
+.hero{background:linear-gradient(135deg,#ec7fbd,#a855c7 55%,#6d3fb5);box-shadow:0 6px 0 #7a2f86,0 18px 30px -14px rgba(168,85,199,.6)}.ring span{background:#a8409a}
+.btn{background:linear-gradient(135deg,#e0509f,#9b4bc4);box-shadow:0 5px 0 #7a2f86}.btn:active{box-shadow:0 1px 0 #7a2f86}
+.bar i{background:linear-gradient(90deg,#ec7fbd,#a855c7)}
+</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Fredoka:wght@500;600&family=Hachi+Maru+Pop&family=Yomogi&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,1,0&display=block"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%234f46e5'/%3E%3Cpath d='M11 29h18V11z' fill='none' stroke='white' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E"><script src="https://cubism.live2d.com/sdk-web/cubismcore/live2dcubismcore.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pixi.js@6.5.10/dist/browser/pixi.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pixi-live2d-display@0.4.0/dist/cubism4.min.js"></script>
+<style>
+#l2d{position:fixed;right:0;bottom:0;width:300px;height:420px;z-index:4;pointer-events:none}
+#l2d.off{display:none}#l2d canvas{width:100%;height:100%;display:block}
+#l2d .hint{position:absolute;right:12px;bottom:12px;max-width:240px;background:var(--card);border:2px solid var(--ln);border-radius:14px;padding:8px 12px;font-size:12px;color:var(--mu)}
+@media(max-width:1000px){#l2d{width:170px;height:240px}main{padding-bottom:260px!important}}
+</style><style>
+header.nav,body>main,body>footer{display:none}
+#vn{position:fixed;inset:0;overflow:hidden;z-index:50;background:#150b27;color:#fff;font-family:Nunito,system-ui,sans-serif;font-weight:600;--c:#ec7fbd;-webkit-user-select:none;user-select:none}
+#bg{position:absolute;inset:0;background:radial-gradient(90% 55% at 50% 108%,color-mix(in srgb,var(--c) 55%,transparent),transparent),radial-gradient(120% 90% at 50% -10%,color-mix(in srgb,var(--c) 32%,#2a1450),#150b27 75%)}
+#bg::before{content:"";position:absolute;inset:0;opacity:.8;background:radial-gradient(1.5px 1.5px at 20px 30px,#fff 50%,transparent),radial-gradient(1px 1px at 110px 80px,#fff 50%,transparent),radial-gradient(2px 2px at 200px 150px,#ffd6f0 50%,transparent),radial-gradient(1px 1px at 260px 40px,#fff 50%,transparent);background-size:300px 220px;animation:tw 4s ease-in-out infinite alternate}
+#bg::after{content:attr(data-n);position:absolute;right:5%;top:8%;font-size:38vmin;font-weight:900;line-height:1;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.1)}
+@keyframes tw{to{opacity:.35}}
+#l2d{position:absolute;left:50%;bottom:0;width:min(600px,96vw);height:80vh;transform:translateX(-50%);z-index:2;pointer-events:none}#l2d.off{display:none}#l2d canvas{width:100%;height:100%;display:block}
+#spr{position:absolute;left:50%;bottom:24vh;width:min(280px,58vw);transform:translateX(-50%);z-index:2;animation:fl 3s ease-in-out infinite}#spr.off{display:none}#spr svg{width:100%;height:auto;filter:drop-shadow(0 12px 24px rgba(0,0,0,.45))}
+@keyframes fl{50%{transform:translateX(-50%) translateY(-8px)}}
+#hud{position:absolute;top:0;left:0;right:0;display:flex;gap:8px;align-items:center;padding:calc(12px + env(safe-area-inset-top,0px)) 12px 8px;z-index:8}
+.hb{font:inherit;font-size:13px;font-weight:800;color:#fff;cursor:pointer;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 14px;backdrop-filter:blur(6px)}.hb:hover{background:rgba(255,255,255,.26)}
+#ct{background:rgba(0,0,0,.35);padding:5px 12px;border-radius:999px;font-size:13px;font-weight:800;max-width:34vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sp{flex:1}
+#pg{position:absolute;top:0;left:0;right:0;height:4px;background:rgba(255,255,255,.12);z-index:9}#pg i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ec7fbd,#a855c7);transition:width .4s}
+#dock{position:absolute;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(860px,calc(100% - 24px));max-height:calc(100% - 76px);display:flex;flex-direction:column;gap:14px;z-index:5}
+#ch{align-self:center;width:min(640px,100%);display:flex;flex-direction:column;gap:9px;overflow:auto;min-height:0;padding:2px}
+.cb{font:inherit;font-weight:700;color:#fff;text-align:left;cursor:pointer;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.08));border:2px solid rgba(255,255,255,.4);border-radius:14px;padding:12px 16px;backdrop-filter:blur(8px);transition:transform .12s,border-color .12s;animation:pop .25s ease both}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.cb:hover:not(:disabled){border-color:#f6a6d4;transform:translateX(4px)}.cb:disabled{cursor:default;color:#fff}.cb small{opacity:.7;margin-left:6px}.cb b{color:#ffd1ea}
+.cb.ok{background:rgba(34,197,94,.5);border-color:#4ade80}.cb.no{background:rgba(239,68,68,.5);border-color:#f87171}
+#tb{position:relative;flex:none;min-height:130px;background:linear-gradient(180deg,rgba(48,24,84,.84),rgba(24,12,44,.92));border:2px solid rgba(255,255,255,.28);border-radius:20px;box-shadow:0 10px 40px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.08);backdrop-filter:blur(10px);padding:26px 22px 18px;font-size:clamp(15px,2.2vw,18px);line-height:1.7;cursor:pointer}
+#nm{position:absolute;left:18px;top:-17px;background:linear-gradient(135deg,#ec7fbd,#a855c7);padding:3px 18px;border-radius:12px;font-weight:900;box-shadow:0 4px 0 #7a2f86}
+#tx{max-height:34vh;overflow-y:auto}#tx b{color:#ffd1ea}#tx small{opacity:.75}
+#nx{position:absolute;right:20px;bottom:10px;width:0;height:0;border:9px solid transparent;border-top-color:#f6a6d4;border-bottom:0;animation:bl 1s infinite}@keyframes bl{50%{opacity:.25;transform:translateY(4px)}}
+#vn .fx{background:rgba(255,255,255,.1);color:#fff;font-size:.92em;margin-top:6px}#vn .tri{color:#fff}#vn .fm span{background:rgba(255,255,255,.14)}
+#ov{position:absolute;inset:0;background:rgba(0,0,0,.6);display:grid;place-items:center;z-index:20}#ov[hidden]{display:none}
+.pn{background:#1c1133;border:2px solid rgba(255,255,255,.3);border-radius:18px;width:min(640px,calc(100% - 24px));max-height:80vh;display:flex;flex-direction:column}
+.ph{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.15)}#oc{overflow:auto;padding:12px 16px}.lg{margin:0 0 12px}.lg>b{display:block;font-size:13px;opacity:.85}
+@media(max-width:700px){#l2d{height:70vh}#ct{display:none}}
+@media(prefers-reduced-motion:reduce){#spr,#bg::before{animation:none}}
+</style><style>
+#vn{--c:#e4a8ca}
+#bg{background:radial-gradient(90% 55% at 50% 108%,color-mix(in srgb,var(--c) 50%,transparent),transparent),radial-gradient(120% 90% at 50% -10%,color-mix(in srgb,var(--c) 28%,#3a1a5c),#170b2b 75%)}
+#deco{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}#deco svg{position:absolute;fill:#f6c1de;opacity:.32;animation:dr 7s ease-in-out infinite alternate}@keyframes dr{to{transform:translateY(-18px) rotate(14deg)}}
+#nm,.hb,#tc{font-family:Fredoka,Nunito,sans-serif}
+#tc{display:flex;align-items:center;gap:6px;background:rgba(0,0,0,.35);border:1.5px solid rgba(228,168,202,.5);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600;letter-spacing:.5px}#tc i{width:8px;height:8px;border-radius:50%;background:#ff5c8a;animation:bl 1.2s infinite}
+#pg{height:12px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.3) 0 1px,transparent 1px 14px) 0 100%/100% 6px no-repeat,rgba(255,255,255,.08)}
+#pg i{position:relative;background:linear-gradient(90deg,#e4a8ca,#b86fd0)}#pg i::after{content:"";position:absolute;right:-6px;top:0;width:12px;height:12px;background:#fff;border:2px solid #e4a8ca;transform:rotate(45deg);border-radius:3px}
+#nm{padding:3px 18px 3px 36px;background:linear-gradient(135deg,#f0a6cf,#b86fd0);box-shadow:0 4px 0 #884499;font-size:17px;letter-spacing:.3px}
+#nm::before{content:"";position:absolute;left:12px;top:50%;width:16px;height:16px;transform:translateY(-50%);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M12 21C5 16.5 2 12.5 2 8.8 2 6 4 4 6.6 4c2 0 3.5 1.1 5.4 3 1.9-1.9 3.4-3 5.4-3C20 4 22 6 22 8.8c0 3.7-3 7.7-10 12.2z'/%3E%3C/svg%3E") center/contain no-repeat}
+#tb{border-color:rgba(246,193,222,.55);background:linear-gradient(180deg,rgba(66,30,96,.84),rgba(28,12,48,.92))}
+#tb::after{content:"";position:absolute;right:14px;top:-12px;width:24px;height:24px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ffd1ea'%3E%3Cpath d='M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z'/%3E%3C/svg%3E") center/contain no-repeat}
+#nx{border:0;width:16px;height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23f6a6d4'%3E%3Cpath d='M12 21C5 16.5 2 12.5 2 8.8 2 6 4 4 6.6 4c2 0 3.5 1.1 5.4 3 1.9-1.9 3.4-3 5.4-3C20 4 22 6 22 8.8c0 3.7-3 7.7-10 12.2z'/%3E%3C/svg%3E") center/contain no-repeat;animation:bl 1s infinite}
+.cb{border-left:6px solid #e4a8ca}.cb:hover:not(:disabled){border-color:#f6a6d4;border-left-color:#fff}#tx b{color:#f9c6e3}
+@media(max-width:700px){#tc{display:none}}
+</style><style>
+#vn{--c:#e4a8ca;--ink:#3b1b34;--pk:#e4a8ca;--pk2:#f7d3e6;--mar:#8a3a5e;color:var(--ink);background:#f2c3dc}
+#bg{background:radial-gradient(40% 55% at 50% 72%,rgba(255,255,255,.6),transparent),radial-gradient(60% 45% at 14% 10%,rgba(255,255,255,.7),transparent),radial-gradient(55% 45% at 90% 92%,rgba(184,140,214,.55),transparent),linear-gradient(160deg,color-mix(in srgb,var(--c) 16%,#f8cfe4),color-mix(in srgb,var(--c) 12%,#e8a9cf))}
+#bg::before{opacity:1;animation:gd 40s linear infinite;background:repeating-linear-gradient(0deg,rgba(255,255,255,.26) 0 22px,transparent 22px 44px),repeating-linear-gradient(90deg,rgba(255,255,255,.26) 0 22px,transparent 22px 44px);-webkit-mask-image:linear-gradient(180deg,#000,transparent 80%);mask-image:linear-gradient(180deg,#000,transparent 80%)}
+@keyframes gd{to{background-position:44px 44px,44px 44px}}
+#bg::after{font-family:Fredoka,Nunito,sans-serif;-webkit-text-stroke:2px rgba(255,255,255,.7)}
+#deco svg{fill:#fff;opacity:.92;filter:drop-shadow(0 3px 0 rgba(138,58,94,.18))}
+.gl #bg,.gl #spr{animation:gl .45s steps(3)}@keyframes gl{0%{transform:translateX(-8px) skewX(3deg);filter:hue-rotate(60deg) saturate(1.8)}50%{transform:translateX(6px);filter:contrast(1.3)}100%{transform:none;filter:none}}
+#hud{background:#fff6fa;padding-bottom:20px;box-shadow:0 4px 0 rgba(138,58,94,.15)}
+#hud::before{content:"";position:absolute;left:0;right:0;bottom:-9px;height:10px;background:radial-gradient(circle at 10px 0,#fff6fa 9px,transparent 9.5px) 0 0/20px 10px repeat-x}
+.hb{background:#fff;color:var(--mar);border:2px dashed var(--pk);backdrop-filter:none}.hb:hover{background:var(--pk2)}
+#ct{background:var(--pk2);color:var(--mar)}#tc{background:#2a1930;color:#ffd1ea;border-color:#2a1930}
+#pg{top:calc(env(safe-area-inset-top,0px) + 54px);left:12px;right:12px;height:8px;border-radius:6px;background:repeating-linear-gradient(90deg,rgba(138,58,94,.35) 0 1px,transparent 1px 14px) 0 100%/100% 5px no-repeat,rgba(138,58,94,.14)}
+#pg i{background:linear-gradient(90deg,#f3a6cd,#8a3a5e)}#pg i::after{top:-2px;background:#fff;border-color:#8a3a5e}
+#tb{background:#fff8fc;color:var(--ink);border:3px solid #fff;outline:2px dashed var(--pk);outline-offset:-9px;border-radius:26px;box-shadow:0 8px 0 rgba(138,58,94,.2),0 20px 40px rgba(138,58,94,.3);backdrop-filter:none;padding:30px 28px 20px;font-weight:700}
+#tb::after{right:20px;top:-26px;width:48px;height:32px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 32'%3E%3Cpath d='M24 16C16 2 2 4 4 16s14 12 20 0zM24 16c8-14 22-12 20 0s-14 12-20 0z' fill='%23e4a8ca' stroke='%238a3a5e' stroke-width='2.2' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='16' r='5' fill='%238a3a5e'/%3E%3C/svg%3E") center/contain no-repeat}
+#nm{background:#2a1930;color:#ffd1ea;box-shadow:none;border-radius:6px;padding:4px 26px 4px 38px;top:-18px;left:24px;clip-path:polygon(0 0,100% 0,calc(100% - 11px) 50%,100% 100%,0 100%)}
+#nx{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23e4a8ca'%3E%3Cpath d='M12 21C5 16.5 2 12.5 2 8.8 2 6 4 4 6.6 4c2 0 3.5 1.1 5.4 3 1.9-1.9 3.4-3 5.4-3C20 4 22 6 22 8.8c0 3.7-3 7.7-10 12.2z'/%3E%3C/svg%3E") center/contain no-repeat}
+#tx b{color:var(--mar)}#tx small{color:#9a6a86}
+#vn .fx{background:rgba(228,168,202,.24);color:var(--ink);border:1.5px dashed var(--pk)}#vn .tri{color:var(--ink)}#vn .fm span{background:#fff;border:1px dashed var(--pk)}
+.cb{background:#fff;color:var(--ink);border:2px dashed var(--pk);border-left:2px dashed var(--pk);border-radius:16px;padding:12px 16px 12px 46px;position:relative;box-shadow:0 4px 0 rgba(138,58,94,.25);backdrop-filter:none}
+.cb::before{content:"";position:absolute;left:15px;top:50%;width:18px;height:18px;transform:translateY(-50%);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23c9a3bd'%3E%3Cpath d='M12 21C5 16.5 2 12.5 2 8.8 2 6 4 4 6.6 4c2 0 3.5 1.1 5.4 3 1.9-1.9 3.4-3 5.4-3C20 4 22 6 22 8.8c0 3.7-3 7.7-10 12.2z'/%3E%3C/svg%3E") center/contain no-repeat}
+.cb:hover:not(:disabled){transform:translateX(4px) rotate(-.6deg);border-color:var(--mar);border-left-color:var(--mar);background:#fff0f7}.cb:disabled{color:var(--ink)}
+.cb b{color:var(--mar)}.cb small{color:#9a6a86}
+.cb.ok{background:#d9f5e3;border-color:#2f9d5b;color:#14502d}.cb.no{background:#ffdcdc;border-color:#d64545;color:#7a1f1f}
+#ov{background:rgba(59,27,52,.55)}.pn{background:#fff8fc;color:var(--ink);border:3px solid #fff;outline:2px dashed var(--pk);outline-offset:-9px}.ph{border-bottom:1.5px dashed var(--pk)}.lg>b{color:var(--mar)}
+</style><style>
+::selection{background:#f4a6cf;color:#3b1b34}
+#ch,#tx,#oc{scrollbar-width:thin;scrollbar-color:#e4a8ca transparent}
+#vn button:focus-visible{outline:3px solid #8a3a5e;outline-offset:2px}
+#l2d{animation:in .9s cubic-bezier(.2,.9,.3,1) both}@keyframes in{from{opacity:0;transform:translateX(-50%) translateY(24px)}to{opacity:1;transform:translateX(-50%)}}
+#dock{animation:rise .6s .2s cubic-bezier(.2,.9,.3,1) both}@keyframes rise{from{opacity:0;transform:translateX(-50%) translateY(30px)}to{opacity:1;transform:translateX(-50%)}}
+.cb{animation:pop .35s cubic-bezier(.2,.9,.3,1.2) both}.cb:nth-child(2){animation-delay:.05s}.cb:nth-child(3){animation-delay:.1s}.cb:nth-child(4){animation-delay:.15s}.cb:nth-child(5){animation-delay:.2s}.cb:nth-child(n+6){animation-delay:.25s}
+#title{position:absolute;inset:0;z-index:15;display:flex;flex-direction:column;align-items:center;padding:14vh 20px 0;text-align:center;background:linear-gradient(180deg,rgba(255,246,250,.95),rgba(255,246,250,.82) 45%,rgba(255,246,250,0) 80%);transition:opacity .6s,transform .6s}
+#title.hide{opacity:0;transform:translateY(-24px);pointer-events:none}
+#title .logo{width:84px;height:84px;filter:drop-shadow(0 8px 0 rgba(138,58,94,.2));animation:fl2 3s ease-in-out infinite}@keyframes fl2{50%{transform:translateY(-6px) rotate(-2deg)}}
+#title h1{font-family:Fredoka,Nunito,sans-serif;font-size:clamp(28px,6vw,44px);margin:14px 0 2px;color:#8a3a5e;line-height:1.1}
+#title p{margin:0;color:#8a5a78;font-weight:700}#title small{margin-top:14px;color:#9a6a86;font-weight:700}
+.btn2{margin-top:22px;font:inherit;font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:18px;color:#fff;background:linear-gradient(135deg,#e0509f,#8a3a5e);border:3px solid #fff;outline:2px dashed #e4a8ca;outline-offset:-8px;border-radius:999px;padding:12px 38px;cursor:pointer;box-shadow:0 6px 0 #6b2a47;transition:transform .15s}
+.btn2:disabled{filter:grayscale(.35) opacity(.85);cursor:wait}.btn2:not(:disabled):hover{transform:translateY(-2px)}.btn2:not(:disabled):active{transform:translateY(3px);box-shadow:0 2px 0 #6b2a47}
+@supports(height:1dvh){#l2d{height:80dvh}}
+@media(max-width:700px){.hb{padding:5px 11px;font-size:12px}#tb{padding:26px 18px 16px;min-height:112px}.cb{padding:11px 12px 11px 42px}#title{padding-top:10vh}@supports(height:1dvh){#l2d{height:70dvh}}}
+@media(prefers-reduced-motion:reduce){#l2d,#dock,.cb,#title .logo,#deco svg,.gl #bg,.gl #spr{animation:none!important}}
+</style><style>
+#vn{--rose:#c8547f;--plum:#6d2e4e;--ink:#3a2b36;--mar:#a8416c;--pk:#e4a8ca;color:var(--ink);background:#f6eee3;font-family:"Zen Maru Gothic",Nunito,system-ui,sans-serif;font-weight:700}
+#vn::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:40;mix-blend-mode:multiply;opacity:.38;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .25 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+#bg{background:linear-gradient(90deg,transparent 8.4%,rgba(214,90,130,.4) 8.4% 8.6%,transparent 8.6%),repeating-linear-gradient(0deg,rgba(110,140,185,.2) 0 1px,transparent 1px 30px),repeating-linear-gradient(90deg,rgba(110,140,185,.2) 0 1px,transparent 1px 30px),radial-gradient(120% 70% at 50% 0%,#fffaf2,transparent 70%),#f3e8d9}
+#bg::before,#bg::after{display:none}
+#deco svg{opacity:1;animation:none;fill:initial;filter:none}#deco{overflow:hidden}
+.wt{position:absolute;width:150px;height:30px;background:repeating-linear-gradient(135deg,rgba(244,166,207,.92) 0 9px,rgba(252,214,232,.92) 9px 18px);box-shadow:0 1px 3px rgba(0,0,0,.25);clip-path:polygon(0 0,100% 0,97% 25%,100% 50%,97% 75%,100% 100%,0 100%,3% 75%,0 50%,3% 25%)}
+.wt.bl{background:repeating-linear-gradient(0deg,rgba(176,208,232,.92) 0 7px,rgba(232,243,250,.92) 7px 14px)}
+.dd{position:absolute;filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(2px 4px 3px rgba(60,30,50,.3))!important}
+#note{position:absolute;left:5%;top:23%;margin:0;font-family:Yomogi,"Zen Maru Gothic",cursive;font-size:21px;color:var(--rose);transform:rotate(-7deg);max-width:170px;line-height:1.2}
+.ar{position:absolute;left:12%;top:33%;width:72px;transform:rotate(10deg)}
+.tkt{position:absolute;right:5%;top:22%;transform:rotate(6deg);background:#fffdf7;color:var(--plum);padding:7px 20px;text-align:center;font-family:"Hachi Maru Pop",sans-serif;box-shadow:2px 4px 0 rgba(109,46,78,.2);-webkit-mask:radial-gradient(circle 7px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 7px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 7px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 7px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat}
+.tkt small{display:block;font-size:10px;letter-spacing:2px;opacity:.7}.tkt b{font-size:28px;line-height:1}
+.gl #bg{animation:gl .4s ease-out}.gl #spr{animation:fl 3s ease-in-out infinite}@keyframes gl{0%{transform:translateX(14px) rotate(.5deg);opacity:.55}100%{transform:none;opacity:1}}
+#l2d canvas,#spr svg{filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 10px 12px rgba(80,40,60,.3))}
+#hud{background:none;box-shadow:none;isolation:isolate}
+#hud::before{content:"";position:absolute;left:0;right:0;top:0;bottom:-6px;height:auto;z-index:-1;background:repeating-linear-gradient(135deg,#f6b6d4 0 10px,#fbd3e6 10px 20px);-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%}
+.hb{border:0;border-radius:3px 9px 4px 10px;background:#fff;color:var(--plum);font-family:Yomogi,"Zen Maru Gothic",sans-serif;font-size:15px;font-weight:400;box-shadow:2px 3px 0 rgba(109,46,78,.28);transform:rotate(var(--r,0deg))}
+.hb:hover{background:#fff4f9;transform:rotate(var(--r,0deg)) translateY(-2px)}
+#hud .hb:nth-of-type(1){--r:-2deg;background:#fde7f1}#hud .hb:nth-of-type(2){--r:1.5deg;background:#e9f6ee}#hud .hb:nth-of-type(3){--r:-1deg;background:#fdf3cf}#hud .hb:nth-of-type(4){--r:2deg;background:#ece4fa}
+#tc{background:#2f2230;color:#ffd6ea;border:0;border-radius:3px;transform:rotate(1.5deg);font-family:"Zen Maru Gothic",sans-serif}
+#ct{background:none;color:var(--plum);font-family:Yomogi,"Zen Maru Gothic",sans-serif;font-size:17px;font-weight:400;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='6'%3E%3Cpath d='M0 3q4.5-4 9 0t9 0' fill='none' stroke='%23d9779f' stroke-width='1.6'/%3E%3C/svg%3E") bottom/18px 6px repeat-x;padding:0 2px 6px;border-radius:0}
+#pg{top:calc(env(safe-area-inset-top,0px) + 58px);height:14px;background:none;overflow:visible}
+#pg::before{content:"";position:absolute;left:0;right:0;top:6px;border-top:3px dotted rgba(109,46,78,.5)}
+#pg i{position:relative;height:0;margin-top:6px;border-top:4px solid var(--rose);border-radius:2px;background:none}
+#pg i::after{content:"";position:absolute;right:-12px;top:-14px;width:24px;height:24px;transform:none;border:0;border-radius:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 21L19 5' stroke='%23a9a3b5' stroke-width='2.2' stroke-linecap='round'/%3E%3Cellipse cx='19.5' cy='4.5' rx='1.2' ry='2.6' transform='rotate(45 19.5 4.5)' fill='none' stroke='%23a9a3b5' stroke-width='1.2'/%3E%3C/svg%3E") center/contain no-repeat}
+#tb{isolation:isolate;background:none;border:0;outline:0;box-shadow:none;border-radius:0;backdrop-filter:none;transform:rotate(-.4deg);padding:32px 30px 22px;color:var(--ink);font-family:"Zen Maru Gothic",Nunito,sans-serif;font-weight:700}
+#tb::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(0deg,transparent 0 33px,rgba(214,120,150,.2) 33px 34px),#fffaf1;border-radius:6px 14px 8px 12px;box-shadow:3px 6px 0 rgba(109,46,78,.2),0 18px 30px rgba(109,46,78,.2);filter:url(#rough)}
+#tb::after{right:34px;top:-22px;transform:rotate(11deg)}
+.tp{position:absolute;width:88px;height:26px;background:repeating-linear-gradient(135deg,rgba(244,166,207,.9) 0 8px,rgba(252,210,230,.9) 8px 16px);box-shadow:0 1px 2px rgba(0,0,0,.25);clip-path:polygon(0 0,100% 0,96% 25%,100% 50%,96% 75%,100% 100%,0 100%,4% 75%,0 50%,4% 25%)}
+.t1{left:-20px;top:-8px;transform:rotate(-38deg)}.t2{right:-22px;bottom:-6px;transform:rotate(-34deg)}
+#nm{background:#2f2230;color:#ffd6ea;clip-path:none;border-radius:4px;font-family:"Hachi Maru Pop","Zen Maru Gothic",sans-serif;font-weight:400;font-size:16px;outline:1.5px dashed rgba(255,214,234,.8);outline-offset:-4px;box-shadow:2px 4px 0 rgba(0,0,0,.2);transform:rotate(-2.5deg);padding:5px 24px 5px 38px}
+#tx b{color:var(--mar)}
+.cb{isolation:isolate;border:0;background:none;box-shadow:none;border-radius:0;backdrop-filter:none;padding:12px 20px;font-family:"Zen Maru Gothic",sans-serif;color:var(--ink);transform:rotate(var(--r,0deg))}
+.cb::before{display:none}
+.cb::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--p,#fff);border-radius:8px 14px 10px 16px;box-shadow:2px 4px 0 rgba(109,46,78,.22);filter:url(#rough)}
+.cb:nth-child(4n+1){--p:#fde3ef;--r:-.7deg}.cb:nth-child(4n+2){--p:#e6f5ec;--r:.6deg}.cb:nth-child(4n+3){--p:#fdf1c8;--r:-.4deg}.cb:nth-child(4n){--p:#ebe2fa;--r:.8deg}
+.cb:hover:not(:disabled){background:none;border:0;transform:rotate(var(--r,0deg)) translateX(5px) scale(1.01)}
+.cb.ok,.cb.no{background:none;border:0}.cb.ok{--p:#c9edd8;color:#14502d}.cb.no{--p:#ffcfcf;color:#7a1f1f}
+.cb:has(.lt){padding-left:56px}
+.cb .lt{position:absolute;left:13px;top:50%;transform:translateY(-50%) rotate(-6deg);width:30px;height:30px;display:grid;place-items:center;border:2.5px solid var(--rose);border-radius:55% 45% 52% 48%/48% 55% 45% 52%;color:var(--rose);font-family:Yomogi,sans-serif;font-weight:400;font-size:17px}
+#nx{right:24px;bottom:12px}
+.pn{background:#fffaf1;border:0;outline:0;border-radius:6px 12px 8px 14px;box-shadow:3px 6px 0 rgba(109,46,78,.25),0 20px 40px rgba(0,0,0,.3);transform:rotate(.3deg)}.ph{border-bottom:2px dotted rgba(109,46,78,.35)}
+#title{background:linear-gradient(180deg,rgba(246,238,227,.97),rgba(246,238,227,.86) 48%,rgba(246,238,227,0) 82%)}
+#title .logo{transform:rotate(-7deg);animation:none;filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(3px 6px 4px rgba(60,30,50,.3))}
+#tt{margin:16px 0 8px;line-height:1.5}.wd{display:inline-block;margin:2px 10px}
+#tt i{display:inline-block;font-style:normal;background:var(--bg);padding:2px 7px;margin:1px;transform:rotate(var(--r));box-shadow:1px 3px 0 rgba(0,0,0,.22);font-family:"Hachi Maru Pop",sans-serif;font-weight:400;font-size:clamp(22px,5.2vw,38px);line-height:1.15;border-radius:2px}
+#tt i:nth-child(3n){font-family:Georgia,"Times New Roman",serif;font-weight:700}
+#title p{font-family:Yomogi,sans-serif;font-weight:400;font-size:19px;color:var(--plum);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='6'%3E%3Cpath d='M0 3q4.5-4 9 0t9 0' fill='none' stroke='%23d9779f' stroke-width='1.6'/%3E%3C/svg%3E") bottom/18px 6px repeat-x;padding-bottom:7px}#title small{font-family:Yomogi,sans-serif;font-weight:400;font-size:15px;color:#8a5a78}
+.btn2{background:#d9779f;border:0;border-radius:14px 22px 16px 24px;outline:2.5px dashed rgba(255,255,255,.85);outline-offset:-7px;box-shadow:3px 5px 0 #6d2e4e;transform:rotate(-2deg);font-family:"Hachi Maru Pop",sans-serif;font-weight:400;padding:14px 42px}
+.btn2:not(:disabled):hover{transform:rotate(-2deg) translateY(-2px)}.btn2:not(:disabled):active{transform:rotate(-2deg) translateY(3px);box-shadow:1px 2px 0 #6d2e4e}
+@media(max-width:700px){.hm{display:none}.t1{left:-10px}.t2{right:-10px}}
+@media(prefers-reduced-motion:reduce){.gl #bg{animation:none}}
+</style><style>
+#deco .ms.dd{font-size:42px;line-height:1}#deco img.dd{width:66px;height:auto}
+#spr .ms{display:block;margin:0 auto;text-align:center;font-size:min(220px,30vh);color:#f4a6cf;filter:drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff) drop-shadow(3px 8px 6px rgba(60,30,50,.3))}
+.lg2{display:block;font-size:84px;line-height:1;color:#e58bb5;transform:rotate(-7deg);filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(3px 6px 4px rgba(60,30,50,.3))}
+.has-stk .pi{display:none}
+.has-paper #bg{background:var(--a-paper) center/cover,#f3e8d9}
+.has-tapePink .wt:not(.bl),.has-tapePink .tp{background:var(--a-tapePink) center/100% 100% no-repeat;clip-path:none;box-shadow:none}
+.has-tapeBlue .wt.bl{background:var(--a-tapeBlue) center/100% 100% no-repeat;clip-path:none;box-shadow:none}
+.has-ticket .tkt{background:var(--a-ticket) center/100% 100% no-repeat;-webkit-mask:none;mask:none;box-shadow:none;padding:14px 28px}
+.has-mascot #spr .ms{display:none}.has-mascot #spr{aspect-ratio:1/1;background:var(--a-mascot) center/contain no-repeat}
+.has-logo #tlogo .lg2{display:none}.has-logo #tlogo{width:100px;height:100px;background:var(--a-logo) center/contain no-repeat}
+</style><style>
+.ms{font-family:"Material Symbols Rounded";font-weight:normal;font-style:normal;font-variation-settings:"FILL" 1,"wght" 500;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;direction:ltr;font-feature-settings:"liga";-webkit-font-feature-settings:"liga";visibility:hidden;width:1em;overflow:hidden;display:inline-block}
+.msok .ms{visibility:visible}.ms.lg2{display:block;margin:0 auto}
+#hud::before{background:#f7cde0}.wt.bl,#tb::after,.t2{display:none}
+</style></head><body><header class="nav" id="nav"></header><main id="app"></main><footer>SMK Cipta Skill · Persiapan Pra-US 1 · Tahun Ajaran 2026/2027</footer><div id="vn"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough" x="-5%" y="-8%" width="110%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5"/></filter></svg><div id="bg"></div><div id="deco"></div><div id="l2d"><canvas id="l2c"></canvas></div><div id="spr"></div><div id="pg"><i></i></div><div id="hud"><button class="hb" onclick="go(menu)">Studio</button><span id="tc"><i></i><b>25:00:00</b></span><span id="ct"></span><span class="sp"></span><button class="hb" onclick="panel('log')">Log</button><button class="hb" onclick="panel('sheet')">Rumus</button><button class="hb" onclick="toggleL2D()">Karakter</button></div><div id="title"><div id="tlogo"></div><h1 id="tt" aria-label="Studio Matematika XII"></h1><p>Persiapan Pra-US 1 · Teknik</p><button class="btn2" id="go2" disabled>Memuat karakter…</button><small>Klik atau Spasi untuk lanjut dialog · angka 1–5 untuk memilih jawaban</small></div><div id="dock"><div id="ch"></div><div id="tb"><div id="nm"></div><i class="tp t1"></i><i class="tp t2"></i><div id="tx" aria-live="polite"></div><i id="nx"></i></div></div><div id="ov" hidden><div class="pn"><div class="ph"><b id="ot"></b><button class="hb" onclick="$('ov').hidden=true">Tutup</button></div><div id="oc"></div></div></div></div>
+<script>
+const T=[
+{n:"Eksponen & Bentuk Akar",e:"🔢",
+r:"aᵐ×aⁿ = aᵐ⁺ⁿ<br>aᵐ÷aⁿ = aᵐ⁻ⁿ<br>(aᵐ)ⁿ = aᵐⁿ · a⁰ = 1 · a⁻ⁿ = 1/aⁿ<br>√(a×b) = √a×√b<br>(p+q√a)(p−q√a) = p²−q²a",
+t:"Pecahan berpangkat: pasangkan basis sama lalu <b>kurangkan</b> pangkat. Pangkat 0 = huruf hilang. Rasionalkan = kali sekawan (ubah tanda di depan akar saja).",
+a:"Saat membagi, pangkat dikurangi, bukan dijumlah. Akar hanya bisa dijumlah/dikurang kalau sejenis: 4√3 + 2√3 = 6√3.",
+k:["√75 + √27 − √12 = ?","5√3 + 3√3 − 2√3 = 6√3"]},
+{n:"Logaritma",e:"🪜",
+r:"ᵃlog(bc) = ᵃlog b + ᵃlog c<br>ᵃlog(b/c) = ᵃlog b − ᵃlog c<br>ᵃlog bⁿ = n·ᵃlog b<br>ᵃlog aⁿ = n · ᵃlog 1 = 0<br>Tanpa basis = basis 10",
+t:"Ubah tiap suku jadi bilangan bulat dulu, baru dijumlah/dikurang. Hafal pangkat 2, 3, dan 5 (2,4,8,16,32,64… · 3,9,27,81 · 5,25,125).",
+a:"ᵃlog(b + c) TIDAK sama dengan ᵃlog b + ᵃlog c. Sifat tambah hanya untuk perkalian di dalam log.",
+k:["³log 81 − ²log 8 = ?","4 − 3 = 1"]},
+{n:"Barisan & Deret",e:"📈",
+r:"<b>Aritmatika</b> (+b): Uₙ = a + (n−1)b<br>Sₙ = n/2 · (2a + (n−1)b)<br><b>Geometri</b> (×r): Uₙ = a·rⁿ⁻¹<br>Tak hingga (−1&lt;r&lt;1): S∞ = a/(1−r)",
+t:"Cek pola: selisih tetap = aritmatika, rasio tetap = geometri. Cerita “bertambah Rp… tiap bulan” = aritmatika; “dua kali lipat / naik 10%” = geometri.",
+a:"Rumus memakai (n − 1), bukan n. Suku pertama tidak ditambah beda.",
+k:["Suku ke-10 dari 4, 9, 14, 19, … ?","a=4, b=5 → 4 + 9×5 = 49"]},
+{n:"Trigonometri Dasar",e:"📐",
+r:"<b>SinDeMi · CosSaMi · TanDeSa</b><br>c² = a² + b² · Tripel: 3-4-5, 5-12-13, 8-15-17, 7-24-25, 9-40-41, 12-35-37<br>Sudut 0°/30°/45°/60°/90°:<br>sin: 0, ½, ½√2, ½√3, 1 (cos kebalikannya)<br>tan 30°=⅓√3 · tan 45°=1 · tan 60°=√3",
+t:"Cerita tangga/kabel: tinggi = panjang × sin(sudut dengan tanah); jarak mendatar = panjang × cos. Diketahui satu perbandingan? Gambar segitiga, cari sisi ketiga dengan Pythagoras.",
+a:"“Depan” dan “samping” tergantung sudut yang ditanyakan. Sisi miring selalu di depan sudut siku-siku.",
+k:["Sisi tegak 9, alas 40. Sisi miring?","√(81+1600) = 41 (tripel 9-40-41)"]},
+{n:"Matriks",e:"🧮",
+r:"A ± B: elemen seletak<br>k·A: kalikan semua elemen<br>A×B: <b>baris × kolom</b><br>det [a b ; c d] = ad − bc",
+t:"Perkalian: jari kiri jalan sepanjang baris, jari kanan turun sepanjang kolom, kalikan lalu jumlahkan. Syarat: kolom matriks 1 = baris matriks 2.",
+a:"A×B ≠ B×A. Perkalian matriks bukan mengalikan elemen seletak.",
+k:["Determinan [6 4 ; 2 3] ?","18 − 8 = 10"]},
+{n:"Vektor",e:"➡️",
+r:"(x₁;y₁) ± (x₂;y₂) = per komponen<br>k·a: kalikan tiap komponen<br>a·b = x₁x₂ + y₁y₂ (hasil bilangan)<br>|a| = √(x²+y²)",
+t:"Hasil dot product = 0 berarti kedua vektor saling tegak lurus. Kerjakan kelipatan dulu (2a), baru kurangkan.",
+a:"Kurang komponen negatif berarti tambah: 4 − (−1) = 5.",
+k:["(3;1) dan (2;−6) tegak lurus?","3×2 + 1×(−6) = 0 → ya, tegak lurus"]},
+{n:"Sudut Gabungan & Ganda",e:"🔀",
+r:"sin(A±B) = sinA cosB ± cosA sinB<br>cos(A±B) = cosA cosB ∓ sinA sinB<br>sin 2A = 2 sinA cosA",
+t:"Tanda: rumus sin tanda tengah <b>sama</b>, rumus cos <b>berlawanan</b>. Lihat polanya lalu “gulung” jadi satu sudut. Untuk sin 2α, cari cos α dari segitiga siku-siku.",
+a:"cos·cos <b>+</b> sin·sin = cos(selisih), bukan cos(jumlah). Cek tanda dulu.",
+k:["sin 40° cos 5° + cos 40° sin 5° = ?","sin(45°) = ½√2"]},
+{n:"Fungsi: Komposisi & Invers",e:"⚙️",
+r:"(f∘g)(x) = f(g(x)) → g dulu<br>(g∘f)(x) = g(f(x)) → f dulu<br>Invers: y = f(x) → x = … → ganti y jadi x<br>f(x)=(ax+b)/(cx+d) → f⁻¹(x)=(−dx+b)/(cx−a)",
+t:"Komposisi: substitusi seluruh fungsi dalam ke posisi x fungsi luar. Invers pecahan: b dan c tetap, a dan d tukar lalu ganti tanda.",
+a:"f∘g umumnya tidak sama dengan g∘f. Urutan menentukan hasil.",
+k:["Invers f(x) = 2x + 6 ?","x = (y−6)/2 → f⁻¹(x) = (x−6)/2"]}];
+const P=[
+"Pangkat adalah perkalian berulang: 2⁴ = 2×2×2×2. Akar adalah kebalikannya: √16 = 4 karena 4² = 16.<br><br><b>Contoh:</b> (2⁴m³)/(2²m²)<br>1) Angka: 2⁴÷2² = 2² = 4<br>2) Huruf m: m³÷m² = m<br>Hasil: <b>4m</b>.<br><br>Merasionalkan 6/(2+√3): kali sekawan (2−√3). Penyebut jadi 4 − 3 = 1, hasilnya <b>6(2−√3)</b>.",
+"ᵃlog b menjawab: basis a dipangkatkan berapa supaya jadi b? Contoh ²log 8 = 3 karena 2³ = 8.<br><br><b>Contoh:</b> ²log 16 + ³log 27 − ⁵log 125<br>1) ²log 16 = 4 (karena 2⁴)<br>2) ³log 27 = 3 (karena 3³)<br>3) ⁵log 125 = 3 (karena 5³)<br>Hasil: 4 + 3 − 3 = <b>4</b>.<br><br>Jika log x = 2, maka log x⁷ = 7 × 2 = <b>14</b> (pangkat turun ke depan).",
+"Barisan = deretan bilangan berpola. Aritmatika: ditambah beda tetap. Geometri: dikali rasio tetap.<br><br><b>Contoh:</b> suku ke-20 dari 3, 7, 11, …<br>1) a = 3, b = 4<br>2) U₂₀ = 3 + (20−1)×4<br>Hasil: <b>79</b>.<br><br>Deret tak hingga 8 + 4 + 2 + … : a = 8, r = ½ → S∞ = 8/(1−½) = <b>16</b>.",
+"Trigonometri membandingkan sisi segitiga siku-siku. Sisi depan berhadapan dengan sudut θ, sisi samping menempel pada θ, sisi miring berhadapan dengan sudut siku-siku.<br><br><b>Contoh:</b> sin θ = 5/13, cari tan θ<br>1) depan = 5, miring = 13<br>2) samping = √(169−25) = 12<br>3) tan θ = depan/samping = <b>5/12</b>.<br><br>Tangga 10 m, sudut 60° dengan tanah: tinggi = 10 × sin 60° = <b>5√3 m</b>.",
+"Matriks adalah tabel angka. Jumlah/kurang: elemen seletak. Kali skalar: semua elemen dikali. Kali matriks: baris × kolom.<br><br><b>Contoh:</b> [1 2 ; 3 4] × [2 0 ; 1 3]<br>1) Baris1×Kolom1: 1·2 + 2·1 = 4<br>2) Baris1×Kolom2: 1·0 + 2·3 = 6<br>3) Baris2×Kolom1: 3·2 + 4·1 = 10<br>4) Baris2×Kolom2: 3·0 + 4·3 = 12<br>Hasil: <b>[4 6 ; 10 12]</b>.",
+"Vektor punya besar dan arah, ditulis (x ; y) atau xi + yj. Semua operasi dikerjakan per komponen.<br><br><b>Contoh:</b> a = (2;3), b = (−1;4), cari 2a − b<br>1) 2a = (4;6)<br>2) (4−(−1) ; 6−4)<br>Hasil: <b>(5 ; 2)</b>.<br><br>Dot product (2i+3j)·(4i−j) = 8 − 3 = <b>5</b> (hasilnya bilangan, bukan vektor).",
+"Sudut seperti 75° tidak ada di tabel, tapi bisa dipecah jadi sudut istimewa (75° = 45° + 30°).<br><br><b>Contoh:</b> cos 75° = cos(45°+30°)<br>1) = cos45 cos30 − sin45 sin30<br>2) = (√2/2)(√3/2) − (√2/2)(½)<br>Hasil: <b>¼(√6 − √2)</b>.<br><br>Sudut ganda: sin α = 3/5 → cos α = 4/5, jadi sin 2α = 2·3/5·4/5 = <b>24/25</b>.",
+"Fungsi itu seperti mesin: x masuk, f(x) keluar. Komposisi menyambung dua mesin; invers membalik cara kerja mesin.<br><br><b>Contoh komposisi:</b> f = 2x−3, g = x²+1, cari (g∘f)(x)<br>1) f dikerjakan dulu: 2x−3<br>2) masukkan ke g: (2x−3)² + 1<br>Hasil: <b>4x² − 12x + 10</b>.<br><br><b>Contoh invers:</b> y = 2x+5 → x = (y−5)/2 → f⁻¹(x) = <b>(x−5)/2</b>."];
+const SU={"⁰":"0","¹":"1","²":"2","³":"3","⁴":"4","⁵":"5","⁶":"6","⁷":"7","⁸":"8","⁹":"9","⁺":"+","⁻":"−","ⁿ":"n","ᵐ":"m","ᵃ":"a"};
+const TK="[A-Za-z0-9√θαβ⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ⁻⁺ᵐₙ₀-₉]+",fr=(a,b)=>`<span class=fr><span>${a}</span><span>${b}</span></span>`,mt=(m,c)=>`<table class=mx>${m.split(";").map(r=>`<tr>${c?r.trim().split(/\s+/).map(x=>`<td>${x}`).join(""):`<td>${r.trim()}`}`).join("")}</table>`;
+const M=s=>s.replace(/\[([^\[\]&]*;[^\[\]&]*)\]/g,(_,m)=>mt(m,1)).replace(/\(([^()&]*;[^()&]*)\)/g,(_,m)=>mt(m,0))
+.replace(/\(([^()]+)\)\/\(([^()]+)\)/g,(_,a,b)=>fr(a,b))
+.replace(new RegExp("\\(([^()]+)\\)/("+TK+")","g"),(_,a,b)=>fr(a,b))
+.replace(new RegExp("("+TK+")/\\(([^()]+)\\)","g"),(_,a,b)=>fr(a,b))
+.replace(new RegExp("("+TK+")/("+TK+")","g"),(_,a,b)=>fr(a,b))
+.replace(/√\(([^()]+)\)/g,"<span class=rt>√<span class=ov>$1</span></span>")
+.replace(/√(\d+|[a-z])/g,"<span class=rt>√<span class=ov>$1</span></span>")
+.replace(/([ᵃ⁰¹²³⁴⁵⁶⁷⁸⁹]+)log/g,(_,a)=>`<sup>${[...a].map(c=>SU[c]).join("")}</sup>log`)
+.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿᵐᵃ]+/g,m=>`<sup>${[...m].map(c=>SU[c]).join("")}</sup>`)
+.replace(/[₀-₉ₙ]+/g,m=>`<sub>${[...m].map(c=>c=="ₙ"?"n":String.fromCharCode(c.charCodeAt(0)-8272)).join("")}</sub>`)
+.replace(/\b(\d+|[xy])([ij])\b/g,"$1<b class=uv>$2</b>");
+const IC={pow:'<path d="M4 20l8-9M12 20L4 11"/><path d="M15 4h4a2 2 0 0 1 0 4l-4 4h6"/>',log:'<path d="M4 4v16h16"/><path d="M6 17c3-1 5-4 7-8 1-2 3-3 6-3"/>',seq:'<path d="M4 20v-4M9 20v-8M14 20v-12M19 20V4"/>',tri:'<path d="M4 20h16V5z"/><path d="M15 20v-5h5"/>',matrix:'<path d="M8 4H5v16h3M16 4h3v16h-3"/><path d="M10 9h.01M14 9h.01M10 15h.01M14 15h.01"/>',vec:'<path d="M5 19L19 5M10 5h9v9"/>',angle:'<path d="M4 20h16M4 20L16 6"/><path d="M12 20a8 8 0 0 0-2-5"/>',func:'<path d="M4 8h13l-3-3M20 16H7l3 3"/>',dice:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9h.01M15 9h.01M9 15h.01M15 15h.01M12 12h.01"/>',exam:'<path d="M7 3h7l5 5v13H7z"/><path d="M10 14l2 2 4-4"/>',redo:'<path d="M20 12a8 8 0 1 1-3-6.2M20 4v5h-5"/>',sheet:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>',key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l3 3"/>',bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10c1 1 1 2 1 3h6c0-1 0-2 1-3a6 6 0 0 0-4-10z"/>',bolt:'<path d="M13 2L5 14h6l-1 8 8-12h-6z"/>',warn:'<path d="M12 3L2 20h20z"/><path d="M12 10v4M12 17h.01"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17h.01"/>',check:'<path d="M5 12l5 5 9-10"/>',cross:'<path d="M6 6l12 12M18 6L6 18"/>',trophy:'<path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v4M8 21h8M10 18h4"/>',medal:'<circle cx="12" cy="9" r="5"/><path d="M8.5 13L7 21l5-3 5 3-1.5-8"/>',leaf:'<path d="M5 19c0-9 5-14 14-14 0 9-5 14-14 14zM5 19l8-8"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12h.01"/>'};
+const ic=(n,s=18)=>`<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
+const LOGO='<svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f08fc8"/><stop offset="1" stop-color="#db2777"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#lg)"/><path d="M11 29h18V11z" fill="none" stroke="#fff" stroke-width="2.8" stroke-linejoin="round"/><path d="M24 29v-5h5" fill="none" stroke="#fff" stroke-width="2"/></svg>';
+T.forEach((t,i)=>t.e=ic(["pow","log","seq","tri","matrix","vec","angle","func"][i],24));
+// [topik, soal, opsi, jawaban(0-4), pembahasan]
+const Q=[
+[0,"Hasil dari 3⁴ × 3³ adalah …","3⁷|3¹²|9⁷|27|81",0,"Basis sama, pangkat dijumlah: 3⁴⁺³ = 3⁷."],
+[0,"Bentuk sederhana (3⁴a⁵b³)/(3²a²b³) adalah …","3⁶a⁷|3⁶a³|9a³|9a³b³|9a⁷",2,"3⁴⁻²=9; a⁵⁻²=a³; b³⁻³=b⁰=1. Hasil 9a³."],
+[0,"Jika x=2, y=3, z=1/3, nilai (x⁴y³z³)/(x²yz²) adalah …","9|12|18|24|36",1,"Sederhanakan dulu: x²y²z = 4·9·⅓ = 12."],
+[0,"Bentuk rasional dari 17/(5 + 2√2) adalah …","5 + 2√2|5 − 2√2|5 − √2|5 + √2|17 − 2√2",1,"Kali sekawan: penyebut 25 − 8 = 17, habis dibagi 17 → 5 − 2√2."],
+[1,"Nilai ²log (256/8) adalah …","3|4|5|6|7",2,"256/8 = 32 = 2⁵, jadi ²log 32 = 5."],
+[1,"Jika log p = 3, nilai log p⁴ adalah …","4|7|9|12|81",3,"Pangkat turun ke depan: 4 × 3 = 12."],
+[0,"Hasil √98 − √32 + √8 adalah …","3√2|4√2|5√2|11√2|13√2",2,"7√2 − 4√2 + 2√2 = 5√2."],
+[1,"Nilai ²log 32 + ⁷log 49 − ³log 27 adalah …","1|2|3|4|5",3,"5 + 2 − 3 = 4."],
+[2,"Barisan aritmatika 2, 8, 14, 20, … Suku ke-18 adalah …","98|100|102|104|110",3,"a=2, b=6. U₁₈ = 2 + 17×6 = 104."],
+[2,"Suku ke-5 barisan aritmatika = 32, beda 5. Suku pertama …","8|9|10|11|12",4,"32 = a + 4×5 → a = 12."],
+[2,"Pekan 1 menyisihkan Rp5.000, pekan 2 Rp8.000, pekan 3 Rp11.000, dst. Pekan ke-10 …","Rp26.000|Rp29.000|Rp32.000|Rp35.000|Rp38.000",2,"a=5.000, b=3.000 → 5.000 + 9×3.000 = Rp32.000."],
+[2,"Rasio barisan geometri 2, 10, 50, 250, … adalah …","5|8|10|25|40",0,"r = 10/2 = 5 (cek 50/10 = 5)."],
+[2,"Jumlah 9 suku pertama 6 + 10 + 14 + 18 + … adalah …","178|188|198|208|218",2,"a=6, b=4: S₉ = 9/2 × (12 + 32) = 198."],
+[2,"Barisan geometri 5, 10, 20, 40, … Suku ke-7 adalah …","160|240|280|320|640",3,"a=5, r=2: U₇ = 5×2⁶ = 320."],
+[2,"Jumlah deret tak hingga 20 + 10 + 5 + 2,5 + … adalah …","32|40|45|50|60",1,"a=20, r=½: S∞ = 20/(1−½) = 40."],
+[3,"Segitiga PQR siku-siku di Q. Sudut θ di titik P. Perbandingan sin θ adalah …","PQ/PR|QR/PQ|PQ/QR|PR/QR|QR/PR",4,"Dari P: depan = QR, miring = PR. sin = depan/miring = QR/PR."],
+[3,"Segitiga DEF siku-siku di E, DE = 12 cm, EF = 35 cm. Sisi miring DF …","33 cm|35 cm|36 cm|37 cm|47 cm",3,"144 + 1.225 = 1.369 → 37 cm (tripel 12-35-37)."],
+[3,"Tiang listrik 24 m, kawat penyangga dari puncak ke titik di tanah 7 m dari kaki tiang. Panjang kawat …","23 m|25 m|26 m|28 m|31 m",1,"Kawat = sisi miring: √(576 + 49) = √625 = 25 m."],
+[3,"Nilai (2 sin 30° + tan 60°)/(sin 45° · cos 45°) adalah …","2 + √3|1 + 2√3|2 + 2√3|4 + √3|4 + 2√3",2,"Atas: 1 + √3. Bawah: ½√2·½√2 = ½. Hasil (1+√3)/½ = 2 + 2√3."],
+[3,"Kabel baja 12 m dari puncak menara ke tanah, sudut 45° dengan tanah. Tinggi menara …","6 m|6√2 m|6√3 m|12 m|12√2 m",1,"Tinggi = 12 × sin 45° = 12 × ½√2 = 6√2 m."],
+[3,"cos θ = 12/37, θ lancip. Nilai tan θ adalah …","12/35|35/37|37/35|35/12|37/12",3,"samping 12, miring 37 → depan √(1369−144)=35. tan = 35/12."],
+[4,"P = [3 −1 ; 4 2], Q = [2 5 ; −3 1]. P + Q = …","[1 −6 ; 7 1]|[5 4 ; 7 3]|[5 4 ; 1 3]|[5 −4 ; 1 3]|[6 4 ; 1 3]",2,"Jumlahkan elemen seletak: [3+2, −1+5 ; 4−3, 2+1] = [5 4 ; 1 3]."],
+[4,"K = [4 −3 ; 1 5]. 3K = …","[7 0 ; 4 8]|[12 −3 ; 3 15]|[12 −9 ; 1 15]|[12 9 ; 3 15]|[12 −9 ; 3 15]",4,"Kalikan semua elemen dengan 3."],
+[4,"A = [2 1 ; 0 3], B = [1 4 ; 2 0]. A × B = …","[2 4 ; 0 0]|[2 13 ; 4 2]|[3 5 ; 2 3]|[4 8 ; 6 0]|[4 8 ; 6 3]",3,"Baris1: 2·1+1·2=4, 2·4+1·0=8. Baris2: 0·1+3·2=6, 0·4+3·0=0."],
+[4,"Determinan matriks [5 3 ; 4 4] adalah …","8|12|16|20|32",0,"5·4 − 3·4 = 20 − 12 = 8."],
+[5,"p = (3 ; −1), q = (2 ; 5). 3p − q = …","(7 ; −8)|(1 ; −6)|(7 ; −2)|(11 ; 2)|(9 ; −8)",0,"3p = (9 ; −3). Lalu (9−2 ; −3−5) = (7 ; −8)."],
+[5,"a = 5i + 2j, b = 3i − 4j. a · b = …","−1|1|7|15|23",2,"5·3 + 2·(−4) = 15 − 8 = 7."],
+[6,"Nilai cos 80° cos 20° + sin 80° sin 20° adalah …","½|½√2|½√3|1|√3",0,"Pola cos(A−B) = cos 60° = ½."],
+[6,"Nilai cos 15° adalah …","¼(√6 + √2)|¼(√6 − √2)|¼(√2 − √6)|¼(√3 − √2)|½(√6 + √2)",0,"cos(45°−30°) = (√2/2)(√3/2) + (√2/2)(½) = ¼(√6 + √2)."],
+[6,"sin β = 8/17, β lancip. sin 2β = …","16/17|120/289|161/289|240/289|1",3,"cos β = 15/17 (tripel 8-15-17). sin 2β = 2·8/17·15/17 = 240/289."],
+[7,"f(x) = 2/x dan g(x) = 3x − 1. (f∘g)(x) = …","2/(3x − 1)|6/x − 1|2/(3x + 1)|(6x − 2)/x|2/(3x) − 1",0,"f(g(x)): ganti x di f dengan (3x − 1) → 2/(3x − 1)."],
+[7,"f(5) = 8 dan g(5) = 7. f(5) · g(5) = …","52|53|54|55|56",4,"8 × 7 = 56."],
+[7,"f(x) = 3x − 2, g(x) = x² + 5. (g∘f)(x) = …","3x² + 13|9x² − 12x + 9|9x² + 9|9x² − 12x + 4|9x² + 12x + 9",1,"(3x−2)² + 5 = 9x² − 12x + 4 + 5 = 9x² − 12x + 9."],
+[7,"f(x) = 3x − 7. f⁻¹(x) = …","(x + 7)/3|(x − 7)/3|(7 − x)/3|3x + 7|(x + 3)/7",0,"y = 3x − 7 → x = (y + 7)/3."],
+[7,"f(x) = (3x − 2)/(x + 4). f⁻¹(x) = …","(4x − 2)/(x + 3)|(4x + 2)/(x + 3)|(3x + 4)/(x + 2)|(4x + 2)/(x − 3)|(4x + 2)/(3 − x)",4,"a=3, b=−2, c=1, d=4 → (−4x − 2)/(x − 3) = (4x + 2)/(3 − x)."],
+[0,"Hasil dari (2⁵ × 2²)/2⁴ adalah …","4|8|16|32|64",1,"2⁵⁺² = 2⁷, lalu 2⁷⁻⁴ = 2³ = 8."],
+[0,"Hasil √50 + √18 − √8 adalah …","4√2|5√2|6√2|7√2|8√2",2,"5√2 + 3√2 − 2√2 = 6√2."],
+[1,"Nilai ³log 81 + ²log 32 − ⁵log 25 adalah …","5|6|7|8|9",2,"4 + 5 − 2 = 7."],
+[1,"Jika log x = 5, nilai log x³ adalah …","8|10|15|25|125",2,"Pangkat turun ke depan: 3 × 5 = 15."],
+[2,"Barisan aritmatika 5, 9, 13, 17, … Suku ke-15 adalah …","57|59|61|63|65",2,"a=5, b=4: U₁₅ = 5 + 14×4 = 61."],
+[2,"Tabungan bulan 1 Rp20.000, tiap bulan bertambah Rp5.000. Tabungan bulan ke-12 adalah …","Rp65.000|Rp70.000|Rp75.000|Rp80.000|Rp85.000",2,"a=20.000, b=5.000: U₁₂ = 20.000 + 11×5.000 = Rp75.000."],
+[2,"Barisan geometri 3, 6, 12, 24, … Suku ke-6 adalah …","48|72|96|192|384",2,"a=3, r=2: U₆ = 3×2⁵ = 96."],
+[2,"Jumlah deret tak hingga 12 + 6 + 3 + … adalah …","18|24|30|36|48",1,"a=12, r=½: S∞ = 12/(1−½) = 24."],
+[3,"Segitiga siku-siku bersisi tegak 8 cm dan alas 15 cm. Sisi miringnya …","16 cm|17 cm|18 cm|19 cm|23 cm",1,"64 + 225 = 289 → 17 cm (tripel 8-15-17)."],
+[3,"Tangga 8 m disandarkan ke dinding, sudut 30° dengan tanah. Tinggi dinding yang dicapai …","4 m|4√2 m|4√3 m|8 m|8√3 m",0,"Tinggi = 8 × sin 30° = 8 × ½ = 4 m."],
+[4,"A = [1 0 ; 2 3], B = [4 1 ; 0 2]. A × B = …","[4 1 ; 8 8]|[4 0 ; 0 6]|[4 1 ; 8 6]|[5 1 ; 8 8]|[4 2 ; 8 8]",0,"Baris1: 1·4+0·0=4, 1·1+0·2=1. Baris2: 2·4+3·0=8, 2·1+3·2=8."],
+[4,"Determinan matriks [7 2 ; 3 4] adalah …","10|18|22|26|34",2,"7·4 − 2·3 = 28 − 6 = 22."],
+[5,"a = (4 ; −2), b = (1 ; 3). 2a + b = …","(9 ; −1)|(5 ; 1)|(9 ; 1)|(7 ; −1)|(9 ; −7)",0,"2a = (8 ; −4). Lalu (8+1 ; −4+3) = (9 ; −1)."],
+[5,"a = 2i + 3j, b = 4i − 5j. a · b = …","−7|−2|7|8|23",0,"2·4 + 3·(−5) = 8 − 15 = −7."],
+[6,"Nilai sin 80° cos 35° − cos 80° sin 35° adalah …","½|½√2|½√3|1|√2",1,"Pola sin(A−B) = sin 45° = ½√2."],
+[6,"sin α = 5/13, α lancip. sin 2α = …","10/13|60/169|120/169|144/169|169/120",2,"cos α = 12/13 (tripel 5-12-13). sin 2α = 2·5/13·12/13 = 120/169."],
+[7,"f(x) = 2x + 1 dan g(x) = x − 4. (f∘g)(x) = …","2x − 7|2x − 3|2x + 5|2x − 8|x − 3",0,"f(g(x)) = 2(x − 4) + 1 = 2x − 7."],
+[7,"f(x) = (2x + 3)/(x − 1), x ≠ 1. f⁻¹(x) = …","(x + 3)/(x − 2)|(x − 3)/(x + 2)|(x + 3)/(x + 2)|(2x + 3)/(x − 1)|(x − 1)/(2x + 3)",0,"a=2, b=3, c=1, d=−1 → (−dx + b)/(cx − a) = (x + 3)/(x − 2)."]];
+T.forEach(t=>{["r","t","a"].forEach(k=>t[k]=M(t[k]));t.k=t.k.map(x=>M(x))});P.forEach((p,i)=>P[i]=M(p));Q.forEach(q=>{q[1]=M(q[1]);q[2]=q[2].split("|").map(x=>M(x)).join("|");q[4]=M(q[4])});
+const MAS='<svg class="mas" viewBox="0 0 80 80" aria-hidden="true"><defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5a3d2"/><stop offset="1" stop-color="#b45fd1"/></linearGradient></defs><path d="M12 68h56V14z" fill="url(#mg)" stroke="#7a2f86" stroke-width="4" stroke-linejoin="round"/><circle cx="46" cy="50" r="5" fill="#fff"/><circle cx="60" cy="50" r="5" fill="#fff"/><circle cx="47.5" cy="51" r="2.4" fill="#1e1b4b"/><circle cx="61.5" cy="51" r="2.4" fill="#1e1b4b"/><path d="M47 60q7 6 14 0" fill="none" stroke="#1e1b4b" stroke-width="2.6" stroke-linecap="round"/></svg>';
+const COL=["#6366f1","#8b5cf6","#0ea5e9","#f59e0b","#10b981","#ec4899","#f43f5e","#14b8a6"];
+const TRI=`<svg viewBox="0 0 260 145" class="tri" role="img" aria-label="Segitiga siku-siku dengan sisi depan, samping, miring"><path d="M20 115H190V20Z" fill="var(--c)" fill-opacity=".14" stroke="var(--c)" stroke-width="2.5" stroke-linejoin="round"/><path d="M178 115v-12h12" fill="none" stroke="currentColor"/><text x="105" y="135" text-anchor="middle">samping</text><text x="198" y="72">depan</text><text x="96" y="58" text-anchor="middle" transform="rotate(-29 96 58)">miring</text><text x="48" y="108">θ</text></svg><div class="fm"><span>${M("sin = depan/miring")}</span><span>${M("cos = samping/miring")}</span><span>${M("tan = depan/samping")}</span></div>`;
+const L="ABCDE",$=id=>document.getElementById(id),A=$("app");
+let S={d:{}};try{S=JSON.parse(localStorage.getItem("mtk26")||"")||S}catch(e){}
+const save=()=>{try{localStorage.setItem("mtk26",JSON.stringify(S))}catch(e){}};
+const ids=t=>Q.map((q,i)=>i).filter(i=>t==null||Q[i][0]==t);
+const ok=l=>l.filter(i=>S.d[i]===1).length;
+
+/* ===== VISUAL NOVEL ENGINE ===== */
+const CFG={name:"Mizuki",model:"model/20mizuki_cloth001_3.0_f_t03.model3.json",zoom:1.1,x:0,y:0};/* name: nama di kotak dialog | zoom,x,y: atur posisi karakter */
+const REACT={hello:["w-normal-greeting01"],good:["w-adult-glad01","w-adult-glad02","w-adult-glad03","w-adult-nod01","w-adult-delicious01"],bad:["w-adult-trouble01","w-adult-trouble02","w-adult-posetrouble02","w-adult-shakehead01"],think:["w-adult-think01","w-adult-think02","w-adult-tilthead01"],relief:["w-adult-relief01"]};
+/* ===== EKSPRESI WAJAH + LIP SYNC =====
+   body motion (w-*) tidak punya kurva mulut/alis → wajah dibaca dari motion face_*,
+   diinjek tiap frame di hook beforeModelUpdate supaya tetap jalan bareng body motion. */
+const FACE={hello:"face_smile_05",good:"face_sparkling_01",bad:"face_trouble_01",think:"face_serious_01",relief:"face_smile_01"},NEUTRAL="face_normal_01";
+const FACES=[...new Set([...Object.values(FACE),NEUTRAL])];
+const FM={};let FQ=null,FT=0,FTALK=false;
+const SKIP=new Set(["ParamEyeLOpen","ParamEyeROpen","ParamEyeballX","ParamEyeballY"]);// biar kedipan & fokus mata tetap dikelola library
+const parseSeg=seg=>{const out=[];let i=0;while(i<seg.length){const t=seg[i];i++;const n=t==2?4:2,p=[];for(let j=0;j<n;j++){p.push([seg[i],seg[i+1]]);i+=2}out.push([t,p])}return out};
+const evCurve=(segs,t)=>{let v=segs[0][1][0][1];for(const[,pts]of segs){const[s0,v0]=pts[0],[s1,v1]=pts[pts.length-1];if(t<s0)break;v=s1<=s0?v1:v0+(v1-v0)*((t-s0)/(s1-s0))}return v};
+async function preloadFaces(){await Promise.all(FACES.map(async n=>{try{const r=await fetch("model/motions/"+n+".motion3.json");if(!r.ok)throw 0;const j=await r.json();FM[n]={dur:j.Meta.Duration||1,loop:j.Meta.Loop!==false,curves:j.Curves.filter(c=>!SKIP.has(c.Id)).map(c=>({id:c.Id,segs:parseSeg(c.Segments)}))}}catch(e){console.warn("face gagal dimuat:",n)}}))}
+function faceTick(){if(!L2D||!L2OK)return;try{const cm=L2D.internalModel.coreModel,now=performance.now();
+if(FQ){const d=FQ.dur,t=FQ.loop?((now-FT)/1000)%d:Math.min((now-FT)/1000,d);for(const c of FQ.curves)cm.setParameterValueById(c.id,evCurve(c.segs,t))}
+cm.setParameterValueById("ParamMouthOpenY",FTALK?Math.min(1,Math.abs(Math.sin(now*.013))*.65+Math.abs(Math.sin(now*.029+1.1))*.35):0)}catch(e){}}
+let L2D=null,L2OK=false,REJ=null,TY=null,ADV=null;const LOG=[];const pick=a=>a[Math.floor(Math.random()*a.length)];const OK=["Benar! Ufufu, bagus~ (≧▽≦)","Tepat sekali! Kamu cepat belajar, ya~ (๑>ᴗ<๑)","Yap, benar! Logikamu rapi banget."],NO=["Hmm, belum pas~ Tapi tenang, ini baru satu take. (・_・;)","Ah, hampir! Kita retake pelan-pelan, ya.","Belum tepat. Nggak apa-apa, salah itu bagian dari proses editing."];const HP="M12 21C5 16.5 2 12.5 2 8.8 2 6 4 4 6.6 4c2 0 3.5 1.1 5.4 3 1.9-1.9 3.4-3 5.4-3C20 4 22 6 22 8.8c0 3.7-3 7.7-10 12.2z",SP="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z";
+const shuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+const wait=f=>new Promise((res,rej)=>{REJ=rej;f(res)});
+const setBg=i=>{const v=$("vn");if(setBg.l!==i){try{$("note").textContent=pick(NOTES);$("no").textContent=i>=0?String(i+1).padStart(2,"0"):"00"}catch(e){}v.classList.remove("gl");void v.offsetWidth;v.classList.add("gl")}setBg.l=i;$("vn").style.setProperty("--c",COL[i]||"#ec7fbd");$("bg").dataset.n=i>=0?String(i+1):""};
+const setCt=t=>{$("ct").textContent=t};const setPg=p=>{$("pg").firstChild.style.width=p+"%"};
+function typeIn(el,html,done){FTALK=true;el.innerHTML=html;const ns=[],w=document.createTreeWalker(el,4);let n;while(n=w.nextNode())ns.push([n,n.nodeValue]);ns.forEach(([n])=>{n.nodeValue=""});
+const tot=ns.reduce((a,[,s])=>a+s.length,0);let k=0;const paint=()=>{let r=k;ns.forEach(([n,s])=>{n.nodeValue=s.slice(0,Math.max(0,Math.min(s.length,r)));r-=s.length})};
+const fin=()=>{FTALK=false;TY=null;done()};
+const ti=setInterval(()=>{k+=2;paint();el.scrollTop=el.scrollHeight;if(k>=tot){clearInterval(ti);fin()}},16);
+TY=()=>{clearInterval(ti);k=tot;paint();fin()}}
+function say(html,o={}){const who=o.who||CFG.name;LOG.push([who,html]);$("nm").textContent=who;$("ch").innerHTML="";$("nx").style.visibility="hidden";
+return wait(res=>typeIn($("tx"),html,()=>{if(o.wait===false)return res();$("nx").style.visibility="visible";ADV=()=>{ADV=null;res()}}))}
+function choose(opts,ans){return wait(res=>{const c=$("ch");c.innerHTML=opts.map((o,k)=>`<button class="cb" data-k="${k}">${o}</button>`).join("");c.scrollTop=0;
+c.querySelectorAll(".cb").forEach(b=>b.onclick=async()=>{const k=+b.dataset.k;c.querySelectorAll(".cb").forEach(x=>{x.disabled=true});
+if(ans!=null){c.children[ans].classList.add("ok");if(k!=ans)b.classList.add("no");await new Promise(r=>setTimeout(r,900))}res(k)})})}
+function go(f,...a){if(REJ)REJ("x");REJ=null;TY=null;ADV=null;$("ov").hidden=true;f(...a).catch(e=>{if(e!=="x")console.error(e)})}
+const adv=()=>{if(TY)TY();else if(ADV)ADV()};
+$("vn").addEventListener("click",e=>{if(!e.target.closest("button,#ov,#ch"))adv()});
+addEventListener("keydown",e=>{if(e.key=="Escape"){$("ov").hidden=true;return}if(!$("title").classList.contains("hide"))return;const n=+e.key;if(n>=1&&n<=9&&$("ch").children[n-1]){$("ch").children[n-1].click();return}if((e.key==" "||e.key=="Enter")&&!(e.target.closest&&e.target.closest("button"))){e.preventDefault();adv()}});
+function panel(k){$("ov").hidden=false;$("ot").textContent=k=="log"?"Riwayat dialog":"Catatan rumus";
+$("oc").innerHTML=k=="log"?(LOG.slice(-60).map(([w,h])=>`<div class="lg"><b>${w}</b>${h}</div>`).join("")||"Belum ada dialog."):T.map((t,i)=>`<div class="lg"><b style="color:${COL[i]}">${t.n}</b><div class="fx">${t.r}</div></div>`).join("")}
+async function menu(){setBg(-1);setCt("Studio");setPg(0);const all=ids(),o=ok(all),w=all.filter(i=>S.d[i]===0);
+await say(o==0?"Ufufu, akhirnya datang juga~ Selamat datang di studioku! Hari ini kita edit rumus-rumus ini sampai rapi, ya. Tenang, kita pelan-pelan saja.":o<all.length?`Hmm, <b>${o} dari ${all.length}</b> soal sudah kamu render dengan benar. Lumayan, lho~ Mau lanjut klip yang mana?`:"Wah, semuanya benar? Ufufu, aku sampai terkesan. Kamu siap untuk Pra-US!",{wait:false});
+const m=["Mulai belajar, pilih klip","Take cepat: campur 10 soal","Render penuh: simulasi 35 soal"];if(w.length)m.push(`Retake ${w.length} soal yang salah`);m.push("Catatan rumus (contekan)");
+const k=await choose(m);
+if(k==0)return chapters();if(k==1)return quiz(shuf(ids()).slice(0,10),"Latihan Campur");if(k==2)return quiz(shuf(ids()).slice(0,35),"Simulasi");
+if(m[k].startsWith("Retake"))return quiz(shuf(w),"Ulangi soal salah");panel("sheet");return menu()}
+async function chapters(){setBg(-1);setCt("Pilih klip");await say("Pilih klip mana yang mau kita garap duluan?",{wait:false});
+const l=T.map((t,i)=>{const q=ids(i);return`<b>Klip ${i+1}</b> · ${t.n}<small>${ok(q)}/${q.length}</small>`});l.push("Kembali");const k=await choose(l);return k<T.length?chapter(k):menu()}
+async function chapter(i){const t=T[i];setBg(i);setCt(`Klip ${i+1} · ${t.n}`);setPg(0);react("think");
+await say(`Klip ${i+1}: <b>${t.n}</b>. Ufufu, tenang, kita mulai dari bagian yang paling gampang dulu~`);
+for(const p of P[i].split("<br><br>"))await say(p);
+if(i==3)await say(TRI);
+await say(`<b>Rumus kunci</b><div class="fx">${t.r}</div>`);await say(`<b>Trik dariku:</b> ${t.t}`);await say(`<b>Hati-hati, ada jebakan!</b> ${t.a}`);
+await say(`<b>Cek 1 menit:</b> ${t.k[0]}`,{wait:false});await choose(["Lihat jawaban"]);await say(`Jawabannya: <b>${t.k[1]}</b>`);
+await say("Sudah kebayang? Kalau begitu, saatnya take pertama~",{wait:false});
+const k=await choose(["Mulai take latihan","Putar ulang penjelasan","Kembali ke daftar klip"]);return k==0?quiz(ids(i),t.n):k==1?chapter(i):chapters()}
+async function quiz(list,title){let sc=0,st=0;setCt(title);
+for(let n=0;n<list.length;n++){const i=list[n],q=Q[i],o=q[2].split("|");setBg(q[0]);setPg(n/list.length*100);
+await say(`<small>${title} · take ${n+1}/${list.length}</small><br>${q[1]}`,{wait:false});
+const k=await choose(o.map((x,j)=>`<b class=lt>${L[j]}</b>${x}`),q[3]);const r=k==q[3];st=r?st+1:0;S.d[i]=r?1:0;save();if(r)sc++;react(r?"good":"bad");
+await say(r?`<b>${pick(OK)}</b><br>${q[4]}${st==3||st==5?`<br><small>${st} benar berturut-turut~ Ufufu, kamu lagi lancar!</small>`:""}`:`<b>${pick(NO)}</b><br>Jawaban yang benar: <b>${L[q[3]]}</b>.<br>${q[4]}`)}
+setPg(100);const p=Math.round(sc/list.length*100);react(p>=80?"good":p>=50?"relief":"bad");
+await say(`Render selesai! Kamu benar <b>${sc} dari ${list.length}</b> (${p}%). ${p>=80?"Ufufu, hasilnya rapi sekali. Topik ini sudah kuat!":p>=50?"Lumayan! Kita rapikan bagian yang salah lalu render lagi, ya.":"Nggak apa-apa, draf pertama memang berantakan. Baca ulang klipnya, lalu retake soal yang salah~"}`);
+const k=await choose(["Retake sesi ini","Kembali ke studio"]);return k==0?quiz(shuf(list),title):menu()}
+function react(k){try{if(FACE[k]&&FM[FACE[k]]){FQ=FM[FACE[k]];FT=performance.now()}else if(!FACE[k]){FQ=null}}catch(e){}
+try{if(!L2D)return;const a=REACT[k];L2D.motion(a[Math.floor(Math.random()*a.length)],undefined,PIXI.live2d.MotionPriority.FORCE)}catch(e){}}
+function sync(){$("spr").classList.toggle("off",L2OK&&!$("l2d").classList.contains("off"))}
+function toggleL2D(){$("l2d").classList.toggle("off");try{localStorage.setItem("l2doff",$("l2d").classList.contains("off")?"1":"")}catch(_){}sync()}
+function l2dFail(e){const why=typeof PIXI==="undefined"?"skrip PixiJS gagal dimuat (CDN diblokir/offline)":typeof Live2DCubismCore==="undefined"?"Cubism Core gagal dimuat (CDN diblokir/offline)":typeof PIXI.live2d==="undefined"?"pixi-live2d-display gagal dimuat (CDN diblokir/offline)":location.protocol==="file:"&&e&&!/fetch|network|load|404/i.test(String(e.message||e))?"Gagal memuat model dari file lokal. Coba: klik kanan index.html → Open with Firefox/Zen. Kalau tetap gagal, jalankan server: cd mtk && python3 -m http.server 8000":String((e&&e.message)||e);
+console.error("Live2D gagal:",e);let el=document.getElementById("l2e");if(!el){el=document.createElement("div");el.id="l2e";el.style.cssText="position:absolute;left:50%;bottom:calc(150px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:30;max-width:min(520px,92vw);background:#2a1930;color:#ffd6ea;border:2px dashed #e4a8ca;border-radius:12px;padding:10px 14px;font-size:13px;font-weight:700;text-align:center;cursor:pointer";el.title="klik untuk tutup";el.onclick=()=>el.remove();$("vn").appendChild(el)}el.textContent="Karakter Live2D gagal: "+why+"  (klik untuk tutup)"}
+async function initL2D(){const box=$("l2d");try{if(localStorage.getItem("l2doff"))box.classList.add("off")}catch(_){}
+if(typeof PIXI==="undefined"||typeof PIXI.live2d==="undefined"||typeof Live2DCubismCore==="undefined"){l2dFail(new Error("lib"));return}
+try{PIXI.live2d.Live2DModel.registerTicker(PIXI.Ticker);
+const app=new PIXI.Application({view:$("l2c"),autoStart:true,backgroundAlpha:0,resizeTo:box,antialias:true});
+const m=await PIXI.live2d.Live2DModel.from(CFG.model);app.stage.addChild(m);L2D=m;L2OK=true;
+m.internalModel.on("beforeModelUpdate",faceTick);preloadFaces().catch(()=>{});
+const ow=m.width,oh=m.height,fit=()=>{const w=box.clientWidth,h=box.clientHeight,s=Math.min(w/ow,h/oh)*CFG.zoom;m.scale.set(s);m.x=(w-ow*s)/2+CFG.x;m.y=h-oh*s+CFG.y};
+fit();addEventListener("resize",()=>setTimeout(fit,50));sync()}
+catch(e){l2dFail(e)}}
+$("spr").innerHTML='<span class="ms pi">sentiment_very_satisfied</span>';
+try{document.fonts&&document.fonts.load('24px "Material Symbols Rounded"').then(()=>document.documentElement.classList.add("msok")).catch(()=>{})}catch(e){}const NOTES=["pelan-pelan aja~","ayo semangat!","satu take lagi~","fokus, fokus!","kamu pasti bisa","rapihin dikit lagi~"];
+$("deco").innerHTML=`<i class="wt" style="left:-34px;top:92px;transform:rotate(-38deg)"></i>
+<span class="ms pi dd hm" style="left:4%;top:50%;color:#f6d365;transform:rotate(-14deg)">star</span>
+<span class="ms pi dd" style="right:4%;top:50%;color:#f4a6cf;transform:rotate(12deg)">favorite</span>
+<span class="ms pi dd hm" style="right:8%;top:64%;color:#e58bb5;transform:rotate(-8deg)">local_florist</span>
+<div class="tkt hm"><small>KLIP</small><b id="no">00</b></div><p id="note" class="hm"></p>`;
+$("note").textContent=pick(NOTES);
+const RC=["#f4a6cf","#fff","#f8e3a1","#cfe9d9","#d9c9f0","#2f2230"];
+$("tt").innerHTML="STUDIO MATEMATIKA XII".split(" ").map(w=>`<span class=wd>${[...w].map((c,i)=>{const k=(c.charCodeAt(0)+i*7)%6,r=((c.charCodeAt(0)*13+i*29)%9)-4;return`<i style="--bg:${RC[k]};--r:${r}deg;color:${k==5?"#ffd6ea":"#3a2b36"}">${c}</i>`}).join("")}</span>`).join("");
+const T0=Date.now();setInterval(()=>{const x=Math.floor((Date.now()-T0)/1000),p=n=>String(n).padStart(2,"0");$("tc").querySelector("b").textContent=`25:${p(Math.floor(x/60)%60)}:${p(x%60)}`},1000);
+$("tlogo").innerHTML='<span class="ms pi lg2">local_florist</span>';
+function ready(){const b=$("go2");if(!b.disabled)return;b.disabled=false;b.textContent="Mulai belajar";b.focus()}
+$("go2").onclick=()=>{$("title").classList.add("hide");react("hello");go(menu)};
+const ASSET={paper:"assets/paper.jpg",tapePink:"assets/tape-pink.png",tapeBlue:"assets/tape-blue.png",ticket:"assets/ticket.png",mascot:"assets/mascot.png",logo:"assets/logo.png",stickers:["assets/sticker1.png","assets/sticker2.png","assets/sticker3.png","assets/sticker4.png"]};
+const probe=u=>new Promise(r=>{const i=new Image();i.onload=()=>r(u);i.onerror=()=>r(null);i.src=u});
+async function loadAssets(){const v=$("vn");for(const k of["paper","tapePink","tapeBlue","ticket","mascot","logo"]){const u=await probe(ASSET[k]);if(u){v.style.setProperty("--a-"+k,`url("${u}")`);v.classList.add("has-"+k)}}
+const st=(await Promise.all(ASSET.stickers.map(probe))).filter(Boolean),P=[["3%","44%",-14],["4%","10%",10],["88%","44%",12],["89%","62%",-8]];
+if(st.length){v.classList.add("has-stk");$("deco").insertAdjacentHTML("beforeend",st.map((u,k)=>`<img class="dd st" alt="" src="${u}" style="left:${P[k][0]};top:${P[k][1]};transform:rotate(${P[k][2]}deg)">`).join(""))}}
+loadAssets().catch(()=>{});initL2D().then(ready);setTimeout(ready,8000);
+</script></body></html>
